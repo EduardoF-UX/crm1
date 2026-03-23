@@ -1,0 +1,749 @@
+/* Pipeline 2 Specific Styles */
+
+/* Page Header - uses base styles from styles.css */
+.page-title {
+  margin: 0;
+}
+
+.view-toggles {
+  display: flex;
+  gap: 4px;
+}
+
+.view-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.view-btn:hover {
+  background: var(--neutral-gray-02);
+}
+
+.view-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.page-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Toggle Switches */
+.toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-slider {
+  width: 36px;
+  height: 20px;
+  background: var(--neutral-gray-03);
+  border-radius: 100px;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--neutral-white);
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--blue-500);
+}
+
+.toggle-switch input:checked + .toggle-slider::after {
+  transform: translateX(16px);
+}
+
+.toggle-label {
+  font-size: 14px;
+  color: var(--neutral-black);
+}
+
+/* Search Field */
+/* search-field uses styles from styles.css */
+
+/* New Record Button */
+.btn-new-record {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--blue-500);
+  border: none;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-white);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-new-record:hover {
+  background: #1256a3;
+}
+
+/* Workflow Status Section */
+.workflow-status-section {
+  background: var(--neutral-white);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+.workflow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.workflow-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.workflow-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--neutral-black);
+}
+
+.workflow-description {
+  font-size: 14px;
+  color: var(--neutral-gray-06);
+}
+
+.workflow-collapse-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.workflow-collapse-btn:hover {
+  background: var(--neutral-gray-02);
+}
+
+.workflow-collapse-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+  transform: rotate(180deg);
+}
+
+.workflow-collapse-icon.collapsed {
+  transform: rotate(0deg);
+}
+
+.workflow-content {
+  margin-top: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.workflow-content.collapsed {
+  display: none;
+}
+
+.workflow-stepper-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Connector Lines (background layer) */
+.workflow-connectors {
+  position: absolute;
+  top: 24px;
+  left: 50px;
+  right: 50px;
+  display: flex;
+  z-index: 0;
+}
+
+.workflow-connector {
+  flex: 1;
+  height: 8px;
+}
+
+.workflow-connector.completed {
+  background: #E8F0F9;
+}
+
+.workflow-connector.current {
+  background: linear-gradient(to right, #E8F0F9, #1565C0);
+}
+
+.workflow-connector.pending {
+  background: var(--neutral-gray-02);
+}
+
+/* Steps (foreground layer) */
+.workflow-stepper {
+  display: flex;
+  gap: 64px;
+  position: relative;
+  z-index: 1;
+}
+
+.workflow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 8px;
+  transition: background 0.2s;
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.workflow-step:hover {
+  background: var(--neutral-gray-01);
+}
+
+.step-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--neutral-gray-02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.workflow-step.active .step-circle {
+  background: var(--blue-500);
+}
+
+.workflow-step.completed .step-circle {
+  background: #E8F0F9;
+}
+
+.step-count {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--neutral-black);
+}
+
+.workflow-step.active .step-count {
+  color: var(--neutral-white);
+}
+
+.workflow-step.completed .step-count {
+  color: var(--blue-500);
+}
+
+.step-label {
+  font-size: 12px;
+  color: var(--neutral-gray-06);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.workflow-step.active .step-label {
+  color: var(--blue-500);
+  font-weight: 500;
+}
+
+.workflow-step.completed .step-label {
+  color: var(--blue-500);
+}
+
+/* Table uses base styles from styles.css */
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-contacted {
+  background: #E8F5E9;
+  color: var(--neutral-black);
+}
+
+.status-screening {
+  background: #FFF3E0;
+  color: var(--neutral-black);
+}
+
+.status-waiting {
+  background: #E3F2FD;
+  color: var(--neutral-black);
+}
+
+.status-precert {
+  background: #FCE4EC;
+  color: var(--neutral-black);
+}
+
+.status-pending {
+  background: #FFF8E1;
+  color: var(--neutral-black);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 4px;
+}
+
+.action-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  background: var(--neutral-gray-02);
+}
+
+.action-btn img {
+  width: 18px;
+  height: 18px;
+  opacity: 1;
+}
+
+/* Pagination - uses styles from styles.css */
+
+/* Drawer Styles - inherited from styles.css */
+.details-drawer {
+  position: fixed;
+  top: 64px;
+  right: -420px;
+  width: 400px;
+  height: calc(100vh - 64px);
+  background: var(--neutral-white);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+  border-radius: 12px 0 0 12px;
+  overflow-y: auto;
+  transition: right 0.3s ease;
+  z-index: 99;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.details-drawer.open {
+  right: 0;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-state svg {
+  margin-bottom: 16px;
+}
+
+.empty-state-text {
+  font-size: 14px;
+  color: var(--neutral-gray-05);
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .workflow-stepper {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  
+  .step-connector {
+    width: 40px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .page-header-right {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  
+  .search-field {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .toggle-group {
+    display: none;
+  }
+  
+  .workflow-status-section {
+    padding: 16px;
+  }
+  
+  .pipeline-table {
+    font-size: 12px;
+  }
+  
+  .pipeline-table th,
+  .pipeline-table td {
+    padding: 8px 12px;
+  }
+}
+
+/* ===================== */
+/* Drawer Styles (from pipeline.css) */
+/* ===================== */
+
+/* Drawer Patient Details Row */
+.drawer-patient-details-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 6px 0 8px;
+}
+
+.drawer-patient-id {
+  font-size: 13px;
+  color: var(--neutral-gray-06);
+}
+
+.drawer-patient-id span {
+  color: var(--neutral-black);
+}
+
+.drawer-patient-dob {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--neutral-black);
+}
+
+.drawer-patient-dob svg {
+  flex-shrink: 0;
+}
+
+/* Drawer Patient Meta */
+.drawer-patient-meta {
+  display: flex;
+  gap: 12px;
+  margin: 4px 0 12px;
+}
+
+.drawer-pronouns,
+.drawer-gender {
+  font-size: 13px;
+  color: var(--neutral-gray-06);
+}
+
+.drawer-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #E8F5E9;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--neutral-black);
+}
+
+/* Drawer Main Tabs */
+.drawer-main-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--neutral-gray-02);
+  margin: 0 -16px;
+  padding: 0 16px;
+}
+
+.drawer-main-tab {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-gray-05);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.drawer-main-tab:hover {
+  color: var(--neutral-black);
+}
+
+.drawer-main-tab.active {
+  color: var(--blue-500);
+  border-bottom-color: var(--blue-500);
+}
+
+/* Tab Content */
+.drawer-tab-content {
+  display: none;
+}
+
+.drawer-tab-content.active {
+  display: block;
+}
+
+/* AI Summary Items */
+.ai-summary-item {
+  background: var(--neutral-white);
+  border: 1px solid var(--neutral-gray-02);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.summary-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.summary-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-black);
+}
+
+.summary-status {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.status-moderate {
+  background: #FFF3E0;
+  color: #EF6C00;
+}
+
+.status-high {
+  background: #E8F5E9;
+  color: #388E3C;
+}
+
+.status-low {
+  background: #FFEBEE;
+  color: #D32F2F;
+}
+
+/* Progress Bar */
+.summary-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--neutral-gray-02);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--blue-500);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-percent {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-black);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Recommended Actions */
+.recommended-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #EFF5FF;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.recommended-action:last-child {
+  margin-bottom: 0;
+}
+
+.action-text {
+  font-size: 13px;
+  color: var(--neutral-black);
+}
+
+.action-add-btn {
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid var(--blue-500);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-add-btn:hover {
+  background: var(--light-blue-100);
+}
+
+/* Summary Description */
+.summary-description {
+  font-size: 13px;
+  color: var(--neutral-gray-06);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Treatment Opportunity Section */
+.treatment-opportunity-section {
+  background: var(--neutral-white);
+  border: 1px solid var(--neutral-gray-02);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.treatment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.treatment-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-black);
+}
+
+.treatment-status-badge {
+  padding: 4px 12px;
+  background: #FFF3E0;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #EF6C00;
+}
+
+.treatment-description {
+  font-size: 13px;
+  color: var(--neutral-gray-06);
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.treatment-assignments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assignment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #EFF5FF;
+  border-radius: 6px;
+}
+
+.assignment-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--neutral-black);
+}
+
+.assignment-add-btn {
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid var(--blue-500);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.assignment-add-btn:hover {
+  background: var(--light-blue-100);
+}
+
+/* Placeholder for other tabs */
+.insurance-placeholder,
+.activity-placeholder {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--neutral-gray-05);
+  font-size: 14px;
+}

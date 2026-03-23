@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kipu CRM - Component Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components/mini-header.css">
+  <link rel="stylesheet" href="components/lifecycle-card.css">
+  <link rel="stylesheet" href="components/progress-stepper.css">
+  <style>
+    .components-page {
+      padding: 32px;
+      background: var(--neutral-gray-01);
+      min-height: 100vh;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--neutral-black);
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: var(--neutral-gray-06);
+      margin-bottom: 48px;
+    }
+
+    .component-section {
+      margin-bottom: 64px;
+    }
+
+    .component-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--neutral-gray-02);
+    }
+
+    .component-name {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--neutral-black);
+    }
+
+    .component-file {
+      font-size: 14px;
+      color: var(--neutral-gray-06);
+      background: var(--neutral-gray-02);
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .component-description {
+      font-size: 14px;
+      color: var(--neutral-gray-06);
+      margin-bottom: 24px;
+      max-width: 800px;
+      line-height: 1.6;
+    }
+
+    .component-preview {
+      background: var(--neutral-white);
+      border: 1px solid var(--neutral-gray-02);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .component-preview-dark {
+      background: var(--neutral-gray-01);
+    }
+
+    .preview-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--neutral-gray-05);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .variant-section {
+      margin-top: 32px;
+    }
+
+    .variant-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--neutral-black);
+      margin-bottom: 16px;
+    }
+
+    .variant-grid {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .variant-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .variant-label {
+      font-size: 12px;
+      color: var(--neutral-gray-06);
+    }
+
+    /* Mini Header preview adjustments */
+    .mini-header-preview .mini-header {
+      box-shadow: none;
+      border: 1px solid var(--neutral-gray-02);
+      border-radius: 8px;
+    }
+
+    /* Lifecycle cards preview */
+    .lifecycle-cards-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Progress stepper preview adjustments */
+    .stepper-preview {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="components-page">
+    <h1 class="page-title">Component Library</h1>
+    <p class="page-subtitle">Reusable UI components for the Kipu CRM application</p>
+
+    <!-- Header Component -->
+    <section class="component-section">
+      <div class="component-header">
+        <h2 class="component-name">Application Header</h2>
+        <span class="component-file">components/header.html</span>
+      </div>
+      <p class="component-description">
+        The main purple application header with logo, navigation, search bar, and user actions.
+        Contains the Kipu CRM branding, main nav (CRM, Analytics, Admin), global search, notifications, and user avatar.
+        Styles are in styles.css.
+      </p>
+      
+      <div class="preview-label">Preview</div>
+      <div class="component-preview" style="padding: 0; overflow: hidden; border-radius: 12px;">
+        <header class="header" style="position: relative;">
+          <div class="header-left">
+            <button class="menu-icon">
+              <img src="assets/Apps.svg" alt="Menu">
+            </button>
+            <div class="logo">
+              <span class="logo-text">Kipu</span>
+              <span class="logo-crm">CRM</span>
+            </div>
+            <nav class="header-nav">
+              <div class="nav-item active">
+                <span>CRM</span>
+                <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+              </div>
+              <div class="nav-item">
+                <span>Analytics</span>
+                <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+              </div>
+              <div class="nav-item">
+                <span>Admin</span>
+                <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+              </div>
+            </nav>
+          </div>
+          <div class="header-center">
+            <div class="search-bar">
+              <button class="search-selector">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#fff"/>
+                </svg>
+              </button>
+              <input type="text" placeholder="Type two or more characters to search" class="search-input">
+              <button class="search-button">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M12.5 11H11.71L11.43 10.73C12.41 9.59 13 8.11 13 6.5C13 2.91 10.09 0 6.5 0C2.91 0 0 2.91 0 6.5C0 10.09 2.91 13 6.5 13C8.11 13 9.59 12.41 10.73 11.43L11 11.71V12.5L16 17.49L17.49 16L12.5 11ZM6.5 11C4.01 11 2 8.99 2 6.5C2 4.01 4.01 2 6.5 2C8.99 2 11 4.01 11 6.5C11 8.99 8.99 11 6.5 11Z" fill="#666"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="header-right">
+            <button class="header-icon-btn">
+              <img src="assets/People.svg" alt="People">
+            </button>
+            <button class="header-icon-btn">
+              <img src="assets/Local Offer.svg" alt="Tags">
+            </button>
+            <button class="header-icon-btn">
+              <img src="assets/header-calendar_month_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Calendar">
+            </button>
+            <button class="header-icon-btn">
+              <img src="assets/header-flash_on_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Flash">
+            </button>
+            <div class="header-badge">
+              <img src="assets/Show Chart.svg" alt="Stats">
+              <span class="badge-number">116</span>
+            </div>
+            <button class="header-icon-btn notification">
+              <img src="assets/Chat.svg" alt="Messages">
+              <span class="notification-badge">1</span>
+            </button>
+            <button class="header-icon-btn notification">
+              <img src="assets/header-inbox_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2.svg" alt="Inbox">
+              <span class="notification-badge orange">24</span>
+            </button>
+            <div class="user-avatar">EF</div>
+          </div>
+        </header>
+      </div>
+
+      <div class="variant-section">
+        <h3 class="variant-title">Header Elements</h3>
+        <div class="variant-grid">
+          <div class="variant-item">
+            <img src="assets/Apps.svg" alt="" width="24" height="24" style="background: var(--purple-500); padding: 8px; border-radius: 4px;">
+            <span class="variant-label">Menu Icon</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/People.svg" alt="" width="24" height="24">
+            <span class="variant-label">People</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/Local Offer.svg" alt="" width="24" height="24">
+            <span class="variant-label">Tags</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/header-calendar_month_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="" width="24" height="24">
+            <span class="variant-label">Calendar</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/header-flash_on_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="" width="24" height="24">
+            <span class="variant-label">Flash</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/Show Chart.svg" alt="" width="24" height="24">
+            <span class="variant-label">Stats</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/Chat.svg" alt="" width="24" height="24">
+            <span class="variant-label">Messages</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/header-inbox_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2.svg" alt="" width="24" height="24">
+            <span class="variant-label">Inbox</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini Header Component -->
+    <section class="component-section">
+      <div class="component-header">
+        <h2 class="component-name">Mini Header</h2>
+        <span class="component-file">components/mini-header.html</span>
+        <span class="component-file">components/mini-header.css</span>
+      </div>
+      <p class="component-description">
+        A compact header component displaying patient information, status, and key data points. 
+        Used on detail pages like Opportunity to show patient context without taking up too much vertical space.
+      </p>
+      
+      <div class="preview-label">Preview</div>
+      <div class="component-preview mini-header-preview">
+        <div class="mini-header">
+          <div class="mini-header-patient-card">
+            <div class="patient-photo">
+              <img src="assets/Person.svg" alt="Patient Photo">
+            </div>
+            <div class="patient-info">
+              <div class="patient-name-row">
+                <span class="patient-name">Rominna "Romy" Brunicelli</span>
+                <img src="assets/icons/female_24dp_5F6368 2.svg" alt="" class="gender-icon" width="18" height="18">
+              </div>
+              <div class="patient-alert-badge alert-death">
+                <img src="assets/icons/Deceased.svg" alt="" width="18" height="18">
+                <span><strong>Death:</strong> 05/12/2026</span>
+              </div>
+              <div class="patient-dates">
+                <div class="date-item">
+                  <span class="date-label">DOB:</span>
+                  <span class="date-value">04/22/1985</span>
+                </div>
+                <div class="date-item">
+                  <span class="date-label">ADM:</span>
+                  <span class="date-value">04/22/1985</span>
+                </div>
+              </div>
+              <div class="patient-dates">
+                <div class="date-item">
+                  <span class="date-label">ID:</span>
+                  <span class="date-value">ID3242342356</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mini-header-content">
+            <div class="mini-header-top">
+              <div class="mini-header-top-left">
+                <button class="mr-dropdown">
+                  <span class="mr-number">#12344325</span>
+                  <span class="mr-source">New Inquiry from Form Queue</span>
+                  <svg class="dropdown-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#666"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="mini-header-top-right">
+                <span class="status-badge status-in-progress">In-Progress</span>
+                <div class="header-icon-group">
+                  <button class="header-icon-btn-mini" title="More options">
+                    <img src="assets/icons/More Horiz.svg" alt="More" width="20" height="20">
+                  </button>
+                  <button class="header-icon-btn-mini" title="Send SMS">
+                    <img src="assets/icons/Sms.svg" alt="SMS" width="20" height="20">
+                  </button>
+                </div>
+                <button class="btn-secondary btn-emr">
+                  <img src="assets/icons/Share All.svg" alt="" width="16" height="16">
+                  <span>EMR</span>
+                </button>
+                <button class="btn-primary btn-opportunity">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="white"/>
+                  </svg>
+                  <span>OPPORTUNITY</span>
+                </button>
+              </div>
+            </div>
+            <div class="mini-header-data-points">
+              <!-- Left Column: Contact Info -->
+              <div class="data-points-column data-points-contact">
+                <div class="data-point data-point-with-icon">
+                  <img src="assets/icons/Phone iPhone.svg" alt="" class="data-point-icon" width="18" height="18">
+                  <div class="data-point-content">
+                    <span class="data-label">Primary Phone</span>
+                    <div class="data-value-row">
+                      <span class="data-value">(954) 555-0000</span>
+                      <span class="phone-badge">+2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="data-point data-point-with-icon">
+                  <img src="assets/icons/Email.svg" alt="" class="data-point-icon" width="18" height="18">
+                  <div class="data-point-content">
+                    <span class="data-label">Email Address</span>
+                    <span class="data-value">myname-and-lastname@mydomain.com</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Divider -->
+              <div class="data-points-divider"></div>
+
+              <!-- Right Column: Other Data Points -->
+              <div class="data-points-column data-points-details">
+                <div class="data-point">
+                  <span class="data-label">Payor</span>
+                  <span class="data-value">BCBS of GA</span>
+                </div>
+                <div class="data-point">
+                  <span class="data-label">Member ID</span>
+                  <span class="data-value">BCBS-GA-4401</span>
+                </div>
+                <div class="data-point">
+                  <span class="data-label">Proposed Facility</span>
+                  <span class="data-value">West Palm Beach Center</span>
+                </div>
+                <div class="data-point">
+                  <span class="data-label">Room and Bed</span>
+                  <span class="data-value">R107 - B4</span>
+                </div>
+                <div class="data-point">
+                  <span class="data-label">Care Coordinator</span>
+                  <span class="data-value">Dr Marina Catanzaro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lifecycle Card Component -->
+    <section class="component-section">
+      <div class="component-header">
+        <h2 class="component-name">Lifecycle Card</h2>
+        <span class="component-file">components/lifecycle-card.html</span>
+        <span class="component-file">components/lifecycle-card.css</span>
+      </div>
+      <p class="component-description">
+        Cards used in the Patient Lifecycle Timeline to display events with an icon, title, and timestamps.
+        Each card represents an event type like First Contact, Comm Log, or Assessment.
+      </p>
+      
+      <div class="preview-label">Preview</div>
+      <div class="component-preview component-preview-dark">
+        <div class="lifecycle-cards-row">
+          <div class="lifecycle-card">
+            <div class="lifecycle-card-header">
+              <img src="assets/icons/Spatial Tracking.svg" alt="" class="lifecycle-card-icon">
+              <span class="lifecycle-card-title">First Contact</span>
+            </div>
+            <div class="lifecycle-card-dates">
+              <span class="lifecycle-card-date-primary">02/25/2026 - 12:23 AM</span>
+              <span class="lifecycle-card-date-secondary">02/06/2026 - 09:34 AM</span>
+            </div>
+          </div>
+
+          <img src="assets/icons/Arrow Forward iOS.svg" alt="" class="timeline-arrow" style="width: 20px; height: 20px;">
+
+          <div class="lifecycle-card">
+            <div class="lifecycle-card-header">
+              <img src="assets/icons/All Inbox Outlined.svg" alt="" class="lifecycle-card-icon">
+              <span class="lifecycle-card-title">Comm Log</span>
+            </div>
+            <div class="lifecycle-card-dates">
+              <span class="lifecycle-card-date-primary">02/25/2026 - 12:23 AM</span>
+              <span class="lifecycle-card-date-secondary">02/06/2026 - 09:34 AM</span>
+            </div>
+          </div>
+
+          <img src="assets/icons/Arrow Forward iOS.svg" alt="" class="timeline-arrow" style="width: 20px; height: 20px;">
+
+          <div class="lifecycle-card">
+            <div class="lifecycle-card-header">
+              <img src="assets/icons/Rule.svg" alt="" class="lifecycle-card-icon">
+              <span class="lifecycle-card-title">Assessment</span>
+            </div>
+            <div class="lifecycle-card-dates">
+              <span class="lifecycle-card-date-primary">02/25/2026 - 12:23 AM</span>
+              <span class="lifecycle-card-date-secondary">02/06/2026 - 09:34 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-section">
+        <h3 class="variant-title">Available Icons</h3>
+        <div class="variant-grid">
+          <div class="variant-item">
+            <img src="assets/icons/Spatial Tracking.svg" alt="" width="24" height="24">
+            <span class="variant-label">Spatial Tracking (Calls)</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/icons/All Inbox Outlined.svg" alt="" width="24" height="24">
+            <span class="variant-label">All Inbox (Comm Logs)</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/icons/Rule.svg" alt="" width="24" height="24">
+            <span class="variant-label">Rule (Assessments)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress Stepper Component -->
+    <section class="component-section">
+      <div class="component-header">
+        <h2 class="component-name">Progress Stepper</h2>
+        <span class="component-file">components/progress-stepper.html</span>
+        <span class="component-file">components/progress-stepper.css</span>
+      </div>
+      <p class="component-description">
+        A horizontal stepper component showing the progress through the admission process.
+        Supports three states: completed (light blue), current (blue), and pending (gray).
+        Icons are sourced from /assets/steps/.
+      </p>
+      
+      <div class="preview-label">Preview</div>
+      <div class="component-preview stepper-preview">
+        <div class="progress-stepper-container">
+          <div class="stepper-connectors">
+            <div class="stepper-connector completed"></div>
+            <div class="stepper-connector current"></div>
+            <div class="stepper-connector pending"></div>
+            <div class="stepper-connector pending"></div>
+            <div class="stepper-connector pending"></div>
+          </div>
+          <div class="progress-stepper">
+            <div class="stepper-step completed">
+              <div class="step-circle">
+                <img src="assets/steps/Add to Queue.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">New Inquiry</span>
+            </div>
+            <div class="stepper-step completed">
+              <div class="step-circle">
+                <img src="assets/steps/Search.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">Gathering<br>Information</span>
+            </div>
+            <div class="stepper-step current">
+              <div class="step-circle">
+                <img src="assets/steps/Verified Outlined.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">Insurance Verification</span>
+            </div>
+            <div class="stepper-step pending">
+              <div class="step-circle">
+                <img src="assets/steps/Content Paste.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">Pre-Assessment</span>
+            </div>
+            <div class="stepper-step pending">
+              <div class="step-circle">
+                <img src="assets/steps/Event - Calendar.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">Scheduled<br>for Admission</span>
+            </div>
+            <div class="stepper-step pending">
+              <div class="step-circle">
+                <img src="assets/steps/Check Circle.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">Admitted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-section">
+        <h3 class="variant-title">Step States</h3>
+        <div class="variant-grid">
+          <div class="variant-item">
+            <div class="stepper-step completed" style="width: 100px;">
+              <div class="step-circle">
+                <img src="assets/steps/Add to Queue.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">Completed</span>
+            </div>
+          </div>
+          <div class="variant-item">
+            <div class="stepper-step current" style="width: 100px;">
+              <div class="step-circle">
+                <img src="assets/steps/Verified Outlined.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">Current</span>
+            </div>
+          </div>
+          <div class="variant-item">
+            <div class="stepper-step pending" style="width: 100px;">
+              <div class="step-circle">
+                <img src="assets/steps/Check Circle.svg" alt="" class="step-icon">
+              </div>
+              <span class="step-label">Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-section">
+        <h3 class="variant-title">Step Icons (/assets/steps/)</h3>
+        <div class="variant-grid">
+          <div class="variant-item">
+            <img src="assets/steps/Add to Queue.svg" alt="" width="24" height="24">
+            <span class="variant-label">Add to Queue.svg</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/steps/Search.svg" alt="" width="24" height="24">
+            <span class="variant-label">Search.svg</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/steps/Verified Outlined.svg" alt="" width="24" height="24">
+            <span class="variant-label">Verified Outlined.svg</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/steps/Content Paste.svg" alt="" width="24" height="24">
+            <span class="variant-label">Content Paste.svg</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/steps/Event - Calendar.svg" alt="" width="24" height="24">
+            <span class="variant-label">Event - Calendar.svg</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/steps/Check Circle.svg" alt="" width="24" height="24">
+            <span class="variant-label">Check Circle.svg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar Navigation Component -->
+    <section class="component-section">
+      <div class="component-header">
+        <h2 class="component-name">Sidebar Navigation</h2>
+        <span class="component-file">components/sidebar.html</span>
+      </div>
+      <p class="component-description">
+        The main left navigation sidebar with expandable sections. Each section can be expanded/collapsed by clicking on it.
+        Mark the active nav item with the 'active' class. Styles are in styles.css.
+      </p>
+      
+      <div class="preview-label">Preview</div>
+      <div class="component-preview" style="padding: 0; max-width: 280px;">
+        <aside class="sidebar" style="position: relative; height: auto; min-height: 400px;">
+          <nav class="sidebar-nav">
+            <div class="nav-section expanded">
+              <div class="nav-section-header" onclick="this.parentElement.classList.toggle('expanded'); this.querySelector('.nav-expand-icon').classList.toggle('rotated');">
+                <div class="nav-section-icon">
+                  <img src="assets/card-account-details.svg" alt="Intake">
+                </div>
+                <span class="nav-section-title">Intake & Admissions</span>
+                <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon rotated">
+              </div>
+              <div class="nav-section-items">
+                <a href="#" class="nav-item active">Queues</a>
+                <a href="#" class="nav-item">Pipeline</a>
+                <a href="#" class="nav-item">Verification of Benefits</a>
+                <a href="#" class="nav-item">Admission Planning</a>
+              </div>
+            </div>
+            
+            <div class="nav-section">
+              <div class="nav-section-header" onclick="this.parentElement.classList.toggle('expanded'); this.querySelector('.nav-expand-icon').classList.toggle('rotated');">
+                <div class="nav-section-icon">
+                  <img src="assets/People.svg" alt="People">
+                </div>
+                <span class="nav-section-title">People</span>
+                <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+              </div>
+            </div>
+            
+            <div class="nav-section">
+              <div class="nav-section-header" onclick="this.parentElement.classList.toggle('expanded'); this.querySelector('.nav-expand-icon').classList.toggle('rotated');">
+                <div class="nav-section-icon">
+                  <img src="assets/Ads Click.svg" alt="Marketing">
+                </div>
+                <span class="nav-section-title">Marketing</span>
+                <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+              </div>
+            </div>
+            
+            <div class="nav-section">
+              <div class="nav-section-header" onclick="this.parentElement.classList.toggle('expanded'); this.querySelector('.nav-expand-icon').classList.toggle('rotated');">
+                <div class="nav-section-icon">
+                  <img src="assets/admin_panel_settings_24dp_5F6368 1.svg" alt="Admin">
+                </div>
+                <span class="nav-section-title">Admin</span>
+                <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+              </div>
+            </div>
+            
+            <div class="nav-section">
+              <div class="nav-section-header" onclick="this.parentElement.classList.toggle('expanded'); this.querySelector('.nav-expand-icon').classList.toggle('rotated');">
+                <div class="nav-section-icon">
+                  <img src="assets/Analytics.svg" alt="Analytics">
+                </div>
+                <span class="nav-section-title">Analytic & reporting</span>
+                <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+              </div>
+            </div>
+          </nav>
+          
+          <div class="sidebar-footer">
+            <button class="collapse-btn">
+              <img src="assets/Arrow Back.svg" alt="Collapse">
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="variant-section">
+        <h3 class="variant-title">Navigation Sections</h3>
+        <div class="variant-grid">
+          <div class="variant-item">
+            <img src="assets/card-account-details.svg" alt="" width="24" height="24">
+            <span class="variant-label">Intake & Admissions</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/People.svg" alt="" width="24" height="24">
+            <span class="variant-label">People</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/Ads Click.svg" alt="" width="24" height="24">
+            <span class="variant-label">Marketing</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/admin_panel_settings_24dp_5F6368 1.svg" alt="" width="24" height="24">
+            <span class="variant-label">Admin</span>
+          </div>
+          <div class="variant-item">
+            <img src="assets/Analytics.svg" alt="" width="24" height="24">
+            <span class="variant-label">Analytic & reporting</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Sidebar collapse functionality
+      const sidebar = document.querySelector('.sidebar');
+      const collapseBtn = document.querySelector('.collapse-btn');
+      const mainContent = document.querySelector('.main-content');
+
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function() {
+          sidebar.classList.toggle('collapsed');
+          if (mainContent) {
+            mainContent.classList.toggle('sidebar-collapsed');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

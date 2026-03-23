@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kipu CRM - Pipeline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pipeline2.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="menu-icon">
+          <img src="assets/Apps.svg" alt="Menu">
+        </button>
+        <div class="logo">
+          <span class="logo-text">Kipu</span>
+          <span class="logo-crm">CRM</span>
+        </div>
+        <nav class="header-nav">
+          <div class="nav-item active">
+            <span>CRM</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+          <div class="nav-item">
+            <span>Analytics</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+          <div class="nav-item">
+            <span>Admin</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+        </nav>
+      </div>
+      <div class="header-center">
+        <div class="search-bar">
+          <button class="search-selector">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#fff"/>
+            </svg>
+          </button>
+          <input type="text" placeholder="Type two or more characters to search" class="search-input">
+          <button class="search-button">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M12.5 11H11.71L11.43 10.73C12.41 9.59 13 8.11 13 6.5C13 2.91 10.09 0 6.5 0C2.91 0 0 2.91 0 6.5C0 10.09 2.91 13 6.5 13C8.11 13 9.59 12.41 10.73 11.43L11 11.71V12.5L16 17.49L17.49 16L12.5 11ZM6.5 11C4.01 11 2 8.99 2 6.5C2 4.01 4.01 2 6.5 2C8.99 2 11 4.01 11 6.5C11 8.99 8.99 11 6.5 11Z" fill="#666"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="header-icon-btn">
+          <img src="assets/People.svg" alt="People">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/Local Offer.svg" alt="Tags">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/header-calendar_month_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Calendar">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/header-flash_on_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Flash">
+        </button>
+        <div class="header-badge">
+          <img src="assets/Show Chart.svg" alt="Stats">
+          <span class="badge-number">116</span>
+        </div>
+        <button class="header-icon-btn notification">
+          <img src="assets/Chat.svg" alt="Messages">
+          <span class="notification-badge">1</span>
+        </button>
+        <button class="header-icon-btn notification">
+          <img src="assets/header-inbox_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2.svg" alt="Inbox">
+          <span class="notification-badge orange">24</span>
+        </button>
+        <div class="user-avatar">EF</div>
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <div class="nav-section expanded">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/card-account-details.svg" alt="Intake">
+              </div>
+              <span class="nav-section-title">Intake & Admissions</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon rotated">
+            </div>
+            <div class="nav-section-items">
+              <a href="index.html" class="nav-item">Queues</a>
+              <a href="pipeline.html" class="nav-item active">Pipeline</a>
+              <a href="#" class="nav-item">Verification of Benefits</a>
+              <a href="#" class="nav-item">Admission Planning</a>
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/People.svg" alt="People">
+              </div>
+              <span class="nav-section-title">People</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/Ads Click.svg" alt="Marketing">
+              </div>
+              <span class="nav-section-title">Marketing</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/admin_panel_settings_24dp_5F6368 1.svg" alt="Admin">
+              </div>
+              <span class="nav-section-title">Admin</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/Analytics.svg" alt="Analytics">
+              </div>
+              <span class="nav-section-title">Analytic & reporting</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+          <button class="collapse-btn">
+            <img src="assets/Arrow Back.svg" alt="Collapse">
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1 class="page-title">Pipeline</h1>
+            <span class="record-count">
+              <img src="assets/Show Chart.svg" alt="Chart" class="record-icon">
+              533 Records
+            </span>
+            <div class="view-toggles">
+              <button class="view-btn">
+                <img src="assets/restart_alt_24dp_5F6368 1.svg" alt="Refresh">
+              </button>
+              <button class="view-btn">
+                <img src="assets/View Column.svg" alt="Columns">
+              </button>
+              <button class="view-btn">
+                <img src="assets/bookmark_border_24dp_5F6368%201.svg" alt="Bookmark">
+              </button>
+            </div>
+          </div>
+          <div class="page-header-right">
+            <div class="toggle-group">
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Active</span>
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Incomplete</span>
+              </label>
+            </div>
+            <div class="search-field">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="#999"/>
+              </svg>
+              <input type="text" placeholder="Search by name, phone or email">
+            </div>
+            <button class="btn-primary btn-new-record">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="white"/>
+              </svg>
+              <span>NEW RECORD</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pipeline Workflow Status -->
+        <div class="workflow-status-section" id="workflowSection">
+          <div class="workflow-header">
+            <div class="workflow-header-left">
+              <span class="workflow-title">Pipeline Workflow Status</span>
+              <span class="workflow-description">Filter patient by their current stage in the admission process</span>
+            </div>
+            <button class="workflow-collapse-btn" id="workflowCollapseBtn">
+              <svg class="workflow-collapse-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#666666"/>
+              </svg>
+            </button>
+          </div>
+          <div class="workflow-content" id="workflowContent">
+            <div class="workflow-stepper-container">
+              <!-- Connector Lines (background layer) -->
+              <div class="workflow-connectors">
+                <div class="workflow-connector current"></div>
+                <div class="workflow-connector pending"></div>
+                <div class="workflow-connector pending"></div>
+              </div>
+              
+              <!-- Steps (foreground layer) -->
+              <div class="workflow-stepper">
+                <div class="workflow-step">
+                  <div class="step-circle">
+                    <span class="step-count">533</span>
+                  </div>
+                  <span class="step-label">All Records</span>
+                </div>
+                <div class="workflow-step active">
+                  <div class="step-circle">
+                    <span class="step-count">131</span>
+                  </div>
+                  <span class="step-label">New Records</span>
+                </div>
+                <div class="workflow-step">
+                  <div class="step-circle">
+                    <span class="step-count">202</span>
+                  </div>
+                  <span class="step-label">Gathering Information</span>
+                </div>
+                <div class="workflow-step">
+                  <div class="step-circle">
+                    <span class="step-count">199</span>
+                  </div>
+                  <span class="step-label">No Flow</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline Table -->
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>
+                  <div class="th-content">
+                    <span>Name</span>
+                    <img src="assets/Arrow Downward.svg" alt="Sort" class="sort-icon">
+                    <img src="assets/Filter Alt.svg" alt="Filter" class="filter-icon">
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span>Opportunity Status</span>
+                    <img src="assets/Arrow Downward.svg" alt="Sort" class="sort-icon">
+                    <img src="assets/Filter Alt.svg" alt="Filter" class="filter-icon">
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span>Status</span>
+                    <img src="assets/Arrow Downward.svg" alt="Sort" class="sort-icon">
+                    <img src="assets/Filter Alt.svg" alt="Filter" class="filter-icon">
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span>DOB / Age</span>
+                    <img src="assets/Arrow Downward.svg" alt="Sort" class="sort-icon">
+                    <img src="assets/Filter Alt.svg" alt="Filter" class="filter-icon">
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span>Phone</span>
+                    <img src="assets/Arrow Downward.svg" alt="Sort" class="sort-icon">
+                    <img src="assets/Filter Alt.svg" alt="Filter" class="filter-icon">
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span>Email</span>
+                    <img src="assets/Arrow Downward.svg" alt="Sort" class="sort-icon">
+                    <img src="assets/Filter Alt.svg" alt="Filter" class="filter-icon">
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span>Facility</span>
+                    <img src="assets/Arrow Downward.svg" alt="Sort" class="sort-icon">
+                    <img src="assets/Filter Alt.svg" alt="Filter" class="filter-icon">
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span>Care Coordinator</span>
+                    <img src="assets/Arrow Downward.svg" alt="Sort" class="sort-icon">
+                    <img src="assets/Filter Alt.svg" alt="Filter" class="filter-icon">
+                  </div>
+                </th>
+                <th>
+                  <span>Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kevin Smith Test</td>
+                <td><span class="status-badge status-contacted">Contacted</span></td>
+                <td>LE</td>
+                <td>07/23/1975 - 50</td>
+                <td>(786) 999.8888</td>
+                <td>kevin.smith88@gmail.com</td>
+                <td>Recovery Heaven</td>
+                <td>Dr Peter Buongiorno MD</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Jane Smith</td>
+                <td><span class="status-badge status-screening">Screening Incomplete</span></td>
+                <td>PR</td>
+                <td>07/23/1975 - 44</td>
+                <td>(305) 999.1111</td>
+                <td>jsmith@aol.com</td>
+                <td>WPB Detox</td>
+                <td>Eduardo Feo Brunicardi</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Gianna Mazzucatto</td>
+                <td><span class="status-badge status-waiting">Waiting for Insurance Info</span></td>
+                <td>LE</td>
+                <td>07/23/1975 - 27</td>
+                <td>(786) 333.4544</td>
+                <td>gigimazzu_sicily@outlook.com</td>
+                <td>WPB Detox</td>
+                <td>Silvia Filomena</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Al Colombo</td>
+                <td><span class="status-badge status-contacted">Contacted</span></td>
+                <td>LE</td>
+                <td>07/23/1975 - 55</td>
+                <td>(786) 000.1111</td>
+                <td>alcolombo@hotmail.com</td>
+                <td>WPB Detox</td>
+                <td>Dr Alessandra Pinamonti</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Joseph Livorno Patruzzi</td>
+                <td><span class="status-badge status-precert">Needs Pre-Cert</span></td>
+                <td>PR</td>
+                <td>07/23/1975 - 32</td>
+                <td>(954) 222.1112</td>
+                <td>joseph.livorno@yahoo.com</td>
+                <td>Recovery Heaven</td>
+                <td>Luigi Pati</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Gianpaolo Lombardo</td>
+                <td><span class="status-badge status-pending">Pending Call Outside Age...</span></td>
+                <td>PT</td>
+                <td>07/23/1975 - 32</td>
+                <td>(256) 222.1111</td>
+                <td>gianpaolo.lombardo.ny@gmail.com</td>
+                <td>Miami Recovery</td>
+                <td>Humberto Londona</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Nunzia Rivodo Melli</td>
+                <td><span class="status-badge status-contacted">Contacted</span></td>
+                <td>PT</td>
+                <td>07/23/1975 - 29</td>
+                <td>(899) 444.2222</td>
+                <td>nunzia-rivodo@gmail.com</td>
+                <td>Miami Recovery</td>
+                <td>Italo Colombo Pratti</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Eduardo Brunicardi</td>
+                <td><span class="status-badge status-contacted">Contacted</span></td>
+                <td>LE</td>
+                <td>07/23/1975 - 44</td>
+                <td>(786) 111.1111</td>
+                <td>Eduardo_Brunicardi80@yahoo.com</td>
+                <td>Ultra Recovery</td>
+                <td>Loredana D'anunzio</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Luigi Fiorentino</td>
+                <td><span class="status-badge status-waiting">Waiting for Insurance Info</span></td>
+                <td>LE</td>
+                <td>07/23/1975 - 48</td>
+                <td>(305) 999.0000</td>
+                <td>Gigi-Fiorentino-99@yahoo.com</td>
+                <td>Ocean Side Center</td>
+                <td>Maria Grazia Di Felicce</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Domenica D'Asti</td>
+                <td><span class="status-badge status-contacted">Contacted</span></td>
+                <td>PR</td>
+                <td>07/23/1975 - 12</td>
+                <td>(966) 3333.1111</td>
+                <td>Domenica-dasti-grapes@outlook.com</td>
+                <td>Miami Recovery</td>
+                <td>Mario Mazzoca</td>
+                <td>
+                  <div class="actions">
+                    <button class="action-btn"><img src="assets/icons/Edit Outlined.svg" alt="Edit"></button>
+                    <button class="action-btn"><img src="assets/icons/Phone iPhone.svg" alt="Phone"></button>
+                    <button class="action-btn"><img src="assets/icons/Task Alt.svg" alt="Task"></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <div class="pagination-left">
+              <span>Rows per page</span>
+              <select class="rows-select">
+                <option>25</option>
+                <option>50</option>
+                <option>100</option>
+              </select>
+              <span class="page-info">1-25 of 100</span>
+            </div>
+            <div class="pagination-right">
+              <button class="page-btn" disabled title="First page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M18.41 16.59L13.82 12L18.41 7.41L17 6L11 12L17 18L18.41 16.59Z" fill="#CCCCCC"/>
+                  <path d="M6 6H8V18H6V6Z" fill="#CCCCCC"/>
+                </svg>
+              </button>
+              <button class="page-btn" disabled title="Previous page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M15.41 16.59L10.83 12L15.41 7.41L14 6L8 12L14 18L15.41 16.59Z" fill="#CCCCCC"/>
+                </svg>
+              </button>
+              <button class="page-btn page-number active">1</button>
+              <button class="page-btn page-number">2</button>
+              <button class="page-btn page-number">3</button>
+              <span class="page-ellipsis">...</span>
+              <button class="page-btn page-number">10</button>
+              <button class="page-btn" title="Next page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z" fill="#666666"/>
+                </svg>
+              </button>
+              <button class="page-btn" title="Last page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M5.59 7.41L10.18 12L5.59 16.59L7 18L13 12L7 6L5.59 7.41Z" fill="#666666"/>
+                  <path d="M16 6H18V18H16V6Z" fill="#666666"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Details Drawer (same as pipeline.html) -->
+      <aside class="details-drawer" id="detailsDrawer">
+        <div class="drawer-header">
+          <div class="drawer-patient-info">
+            <h2 class="drawer-patient-name"><a href="#" id="drawerPatientName">Jennifer Martinez</a></h2>
+            <div class="drawer-patient-details-row">
+              <span class="drawer-patient-id">Patient ID: <span id="drawerPatientId">23241343434</span></span>
+              <span class="drawer-patient-dob">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3.01 3.9 3.01 5L3 19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V8H19V19ZM9 10H7V12H9V10ZM13 10H11V12H13V10ZM17 10H15V12H17V10ZM9 14H7V16H9V14ZM13 14H11V16H13V14ZM17 14H15V16H17V14Z" fill="#666"/>
+                </svg>
+                <span id="drawerDOB">03/15/1985</span>
+              </span>
+            </div>
+            <div class="drawer-patient-meta">
+              <span class="drawer-pronouns">She/Her</span>
+              <span class="drawer-gender">Female</span>
+            </div>
+            <span class="drawer-status-badge" id="drawerStatusBadge">Qualified</span>
+          </div>
+          <div class="drawer-header-controls">
+            <button class="drawer-close-btn" id="drawerCloseBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#666"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Contact Details -->
+        <div class="drawer-contact-details collapsed" id="pipelineContactDetails">
+          <div class="drawer-info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" fill="#666"/>
+            </svg>
+            <span id="drawerEmail">jennifer.martinez@email.com</span>
+          </div>
+          <div class="drawer-info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" fill="#666"/>
+            </svg>
+            <span id="drawerPhone">(786) 555-0000</span>
+          </div>
+          <div class="drawer-info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="#666"/>
+            </svg>
+            <span id="drawerAddress">123 Main Street, Miami, FL 33101</span>
+          </div>
+        </div>
+
+        <div class="drawer-icon-actions">
+          <button class="drawer-icon-btn" title="Person">
+            <img src="assets/Person.svg" alt="Person">
+          </button>
+          <button class="drawer-icon-btn" title="Phone">
+            <img src="assets/Phone.svg" alt="Phone">
+          </button>
+          <button class="drawer-icon-btn" title="Description">
+            <img src="assets/description_FILL0_wght400_GRAD0_opsz24%201.svg" alt="Description">
+          </button>
+          <button class="drawer-icon-btn" title="Health And Safety">
+            <img src="assets/Health%20And%20Safety.svg" alt="Health And Safety">
+          </button>
+          <button class="drawer-icon-btn" title="Upload">
+            <img src="assets/Drive%20Folder%20Upload.svg" alt="Upload">
+          </button>
+          <button class="drawer-icon-btn details-toggle" id="pipelineDetailsToggle" title="Toggle contact details">
+            <img src="assets/Keyboard%20Arrow%20Down.svg" alt="Toggle" class="details-toggle-icon collapsed">
+          </button>
+        </div>
+
+        <div class="drawer-main-tabs">
+          <button class="drawer-main-tab active" data-tab="overview">Overview</button>
+          <button class="drawer-main-tab" data-tab="insurance">Insurance</button>
+          <button class="drawer-main-tab" data-tab="activity">Activity</button>
+        </div>
+
+        <!-- Overview Tab Content -->
+        <div class="drawer-tab-content active" id="overview-content">
+          <div class="drawer-ai-section" id="aiInsightSection">
+            <div class="ai-section-header">
+              <div class="ai-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M19 9L20.25 6.25L23 5L20.25 3.75L19 1L17.75 3.75L15 5L17.75 6.25L19 9ZM11.5 9.5L9 4L6.5 9.5L1 12L6.5 14.5L9 20L11.5 14.5L17 12L11.5 9.5ZM19 15L17.75 17.75L15 19L17.75 20.25L19 23L20.25 20.25L23 19L20.25 17.75L19 15Z" fill="#6C18C9"/>
+                </svg>
+                <span>AI Summary</span>
+              </div>
+              <div class="ai-section-actions">
+                <button class="icon-btn">
+                  <img src="assets/restart_alt_24dp_5F6368%201.svg" alt="Refresh">
+                </button>
+                <button class="icon-btn ai-collapse-btn" id="aiCollapseBtn">
+                  <img src="assets/Keyboard%20Arrow%20Down.svg" alt="Collapse" class="ai-collapse-icon">
+                </button>
+              </div>
+            </div>
+
+            <div class="ai-section-content" id="aiSectionContent">
+              <!-- Admission Likelihood -->
+              <div class="ai-summary-item">
+                <div class="summary-item-header">
+                  <span class="summary-label">Admission Likelihood</span>
+                  <span class="summary-status status-moderate">Moderate</span>
+                </div>
+                <div class="summary-progress">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                  </div>
+                  <span class="progress-percent">65%</span>
+                </div>
+              </div>
+
+              <!-- Recommended Actions -->
+              <div class="ai-summary-item">
+                <div class="summary-item-header">
+                  <span class="summary-label">Recommended Actions</span>
+                </div>
+                <div class="recommended-action">
+                  <span class="action-text">Add Insurance Information</span>
+                  <button class="action-add-btn">+ Add</button>
+                </div>
+                <div class="recommended-action">
+                  <span class="action-text">Complete VOB Request</span>
+                  <button class="action-add-btn">+ Add</button>
+                </div>
+              </div>
+
+              <!-- Patient Status -->
+              <div class="ai-summary-item">
+                <div class="summary-item-header">
+                  <span class="summary-label">Patient Status</span>
+                </div>
+                <p class="summary-description">Patient is actively seeking treatment options. Has shown strong interest in residential programs and is awaiting insurance verification.</p>
+              </div>
+
+              <!-- Conversation Summary -->
+              <div class="ai-summary-item">
+                <div class="summary-item-header">
+                  <span class="summary-label">Conversation Summary</span>
+                </div>
+                <p class="summary-description">Initial contact made via web form. Follow-up call completed. Patient expressed interest in holistic approaches for anxiety and depression treatment. Requested information about family involvement in the program.</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Treatment Opportunity Section (outside AI Summary) -->
+          <div class="treatment-opportunity-section">
+            <div class="treatment-header">
+              <span class="treatment-title">Treatment Opportunity</span>
+              <span class="treatment-status-badge">Gathering Information</span>
+            </div>
+            <p class="treatment-description">Strong candidate for residential treatment program. Has Blue Cross insurance which typically covers 30-day programs. Recommend presenting executive wellness track given patient's professional background.</p>
+            
+            <div class="treatment-assignments">
+              <div class="assignment-item">
+                <span class="assignment-label">Care Coordinator</span>
+                <button class="assignment-add-btn">+ Add</button>
+              </div>
+              <div class="assignment-item">
+                <span class="assignment-label">Referrals</span>
+                <button class="assignment-add-btn">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insurance Tab Content -->
+        <div class="drawer-tab-content" id="insurance-content">
+          <div class="insurance-placeholder">
+            <p>Insurance information will be displayed here.</p>
+          </div>
+        </div>
+
+        <!-- Activity Tab Content -->
+        <div class="drawer-tab-content" id="activity-content">
+          <div class="activity-placeholder">
+            <p>Activity history will be displayed here.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const drawer = document.getElementById('detailsDrawer');
+      const closeBtn = document.getElementById('drawerCloseBtn');
+      const tableRows = document.querySelectorAll('.data-table tbody tr');
+
+      // Sidebar collapse functionality
+      const sidebar = document.querySelector('.sidebar');
+      const collapseBtn = document.querySelector('.collapse-btn');
+      const mainContent = document.querySelector('.main-content');
+
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function() {
+          sidebar.classList.toggle('collapsed');
+          if (mainContent) {
+            mainContent.classList.toggle('sidebar-collapsed');
+          }
+        });
+      }
+
+      // Sidebar section toggle
+      document.querySelectorAll('.nav-section-header').forEach(header => {
+        header.addEventListener('click', function() {
+          this.parentElement.classList.toggle('expanded');
+          const icon = this.querySelector('.nav-expand-icon');
+          if (icon) icon.classList.toggle('rotated');
+        });
+      });
+
+      // Table row click to open drawer
+      tableRows.forEach(row => {
+        row.addEventListener('click', function(e) {
+          if (e.target.closest('.action-btn')) return;
+          
+          const name = this.querySelector('td:first-child').textContent;
+          const status = this.querySelector('.status-badge').textContent;
+          const email = this.querySelectorAll('td')[5].textContent;
+          const phone = this.querySelectorAll('td')[4].textContent;
+          
+          document.getElementById('drawerPatientName').textContent = name;
+          document.getElementById('drawerStatusBadge').textContent = status;
+          document.getElementById('drawerEmail').textContent = email;
+          document.getElementById('drawerPhone').textContent = phone;
+          
+          drawer.classList.add('open');
+        });
+      });
+
+      // Close drawer
+      closeBtn.addEventListener('click', function() {
+        drawer.classList.remove('open');
+      });
+
+      // Contact details toggle
+      const pipelineDetailsToggle = document.getElementById('pipelineDetailsToggle');
+      const pipelineContactDetails = document.getElementById('pipelineContactDetails');
+      
+      if (pipelineDetailsToggle && pipelineContactDetails) {
+        const pipelineToggleIcon = pipelineDetailsToggle.querySelector('.details-toggle-icon');
+        
+        pipelineDetailsToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          pipelineContactDetails.classList.toggle('collapsed');
+          if (pipelineToggleIcon) {
+            pipelineToggleIcon.classList.toggle('collapsed');
+          }
+        });
+      }
+
+      // Patient name click - navigate to opportunity detail
+      const patientNameLink = document.getElementById('drawerPatientName');
+      patientNameLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        const name = this.textContent;
+        window.location.href = `opportunity.html?name=${encodeURIComponent(name)}`;
+      });
+
+      // Main tab switching (Overview, Insurance, Activity)
+      const mainTabs = document.querySelectorAll('.drawer-main-tab');
+      const tabContents = document.querySelectorAll('.drawer-tab-content');
+
+      mainTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          const targetTab = this.getAttribute('data-tab');
+          
+          mainTabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          
+          tabContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.id === targetTab + '-content') {
+              content.classList.add('active');
+            }
+          });
+        });
+      });
+
+      // AI Section collapse/expand
+      const aiCollapseBtn = document.getElementById('aiCollapseBtn');
+      const aiSectionContent = document.getElementById('aiSectionContent');
+      
+      if (aiCollapseBtn && aiSectionContent) {
+        const aiCollapseIcon = aiCollapseBtn.querySelector('.ai-collapse-icon');
+        
+        aiCollapseBtn.addEventListener('click', function() {
+          aiSectionContent.classList.toggle('collapsed');
+          if (aiCollapseIcon) {
+            aiCollapseIcon.classList.toggle('collapsed');
+          }
+        });
+      }
+
+      // Workflow section collapse
+      const workflowCollapseBtn = document.getElementById('workflowCollapseBtn');
+      const workflowContent = document.getElementById('workflowContent');
+      const workflowCollapseIcon = workflowCollapseBtn.querySelector('.workflow-collapse-icon');
+
+      workflowCollapseBtn.addEventListener('click', function() {
+        workflowContent.classList.toggle('collapsed');
+        workflowCollapseIcon.classList.toggle('collapsed');
+      });
+
+      // Workflow step click
+      const workflowSteps = document.querySelectorAll('.workflow-step');
+      const workflowConnectors = document.querySelectorAll('.workflow-connector');
+      
+      function updateWorkflowState(activeIndex) {
+        // Update step states
+        workflowSteps.forEach((step, index) => {
+          step.classList.remove('completed', 'active');
+          
+          if (index < activeIndex) {
+            // Steps before active = completed (light blue)
+            step.classList.add('completed');
+          } else if (index === activeIndex) {
+            // Active step
+            step.classList.add('active');
+          }
+        });
+        
+        // Update connector states
+        workflowConnectors.forEach((connector, index) => {
+          connector.classList.remove('completed', 'current', 'pending');
+          
+          if (index < activeIndex - 1) {
+            // Connectors before the one leading to active step = completed (light blue)
+            connector.classList.add('completed');
+          } else if (index === activeIndex - 1) {
+            // Connector leading into active step = current (gradient)
+            connector.classList.add('current');
+          } else {
+            // Connectors after active step = pending (gray)
+            connector.classList.add('pending');
+          }
+        });
+      }
+      
+      workflowSteps.forEach((step, index) => {
+        step.addEventListener('click', function() {
+          updateWorkflowState(index);
+        });
+      });
+      
+      // Initialize workflow state on page load (New Records is index 1)
+      updateWorkflowState(1);
+    });
+  </script>
+</body>
+</html>

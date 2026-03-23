@@ -1,0 +1,74 @@
+<!-- Header Component -->
+<!-- Include this component for the main purple application header -->
+<!-- 
+  To mark the active nav item, add the 'active' class to the header-nav .nav-item
+  Styles are in styles.css
+-->
+
+<header class="header">
+  <div class="header-left">
+    <button class="menu-icon">
+      <img src="assets/Apps.svg" alt="Menu">
+    </button>
+    <div class="logo">
+      <span class="logo-text">Kipu</span>
+      <span class="logo-crm">CRM</span>
+    </div>
+    <nav class="header-nav">
+      <div class="nav-item active">
+        <span>CRM</span>
+        <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+      </div>
+      <div class="nav-item">
+        <span>Analytics</span>
+        <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+      </div>
+      <div class="nav-item">
+        <span>Admin</span>
+        <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+      </div>
+    </nav>
+  </div>
+  <div class="header-center">
+    <div class="search-bar">
+      <button class="search-selector">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#fff"/>
+        </svg>
+      </button>
+      <input type="text" placeholder="Type two or more characters to search" class="search-input">
+      <button class="search-button">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M12.5 11H11.71L11.43 10.73C12.41 9.59 13 8.11 13 6.5C13 2.91 10.09 0 6.5 0C2.91 0 0 2.91 0 6.5C0 10.09 2.91 13 6.5 13C8.11 13 9.59 12.41 10.73 11.43L11 11.71V12.5L16 17.49L17.49 16L12.5 11ZM6.5 11C4.01 11 2 8.99 2 6.5C2 4.01 4.01 2 6.5 2C8.99 2 11 4.01 11 6.5C11 8.99 8.99 11 6.5 11Z" fill="#666"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="header-icon-btn">
+      <img src="assets/People.svg" alt="People">
+    </button>
+    <button class="header-icon-btn">
+      <img src="assets/Local Offer.svg" alt="Tags">
+    </button>
+    <button class="header-icon-btn">
+      <img src="assets/header-calendar_month_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Calendar">
+    </button>
+    <button class="header-icon-btn">
+      <img src="assets/header-flash_on_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Flash">
+    </button>
+    <div class="header-badge">
+      <img src="assets/Show Chart.svg" alt="Stats">
+      <span class="badge-number">116</span>
+    </div>
+    <button class="header-icon-btn notification">
+      <img src="assets/Chat.svg" alt="Messages">
+      <span class="notification-badge">1</span>
+    </button>
+    <button class="header-icon-btn notification">
+      <img src="assets/header-inbox_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2.svg" alt="Inbox">
+      <span class="notification-badge orange">24</span>
+    </button>
+    <div class="user-avatar">EF</div>
+  </div>
+</header>

@@ -1,0 +1,72 @@
+<!-- Progress Stepper Component -->
+<!-- Include this component for opportunity progress tracking -->
+<!-- 
+  Step states:
+  - completed: Light blue background, blue text
+  - current: Blue background, white icon  
+  - pending: Gray background, gray text
+  
+  Icons from /assets/steps/:
+  - Add to Queue.svg - New Inquiry
+  - Search.svg - Gathering Information
+  - Verified Outlined.svg - Insurance Verification
+  - Content Paste.svg - Pre-Assessment
+  - Event - Calendar.svg - Scheduled for Admission
+  - Check Circle.svg - Admitted
+-->
+
+<div class="progress-stepper-container">
+  <!-- Connector Lines (background) -->
+  <div class="stepper-connectors">
+    <div class="stepper-connector completed"></div>
+    <div class="stepper-connector current"></div>
+    <div class="stepper-connector pending"></div>
+    <div class="stepper-connector pending"></div>
+    <div class="stepper-connector pending"></div>
+  </div>
+
+  <!-- Steps -->
+  <div class="progress-stepper">
+    <div class="stepper-step completed">
+      <div class="step-circle">
+        <img src="assets/steps/Add to Queue.svg" alt="" class="step-icon">
+      </div>
+      <span class="step-label">New Inquiry</span>
+    </div>
+
+    <div class="stepper-step completed">
+      <div class="step-circle">
+        <img src="assets/steps/Search.svg" alt="" class="step-icon">
+      </div>
+      <span class="step-label">Gathering<br>Information</span>
+    </div>
+
+    <div class="stepper-step current">
+      <div class="step-circle">
+        <img src="assets/steps/Verified Outlined.svg" alt="" class="step-icon">
+      </div>
+      <span class="step-label">Insurance Verification</span>
+    </div>
+
+    <div class="stepper-step pending">
+      <div class="step-circle">
+        <img src="assets/steps/Content Paste.svg" alt="" class="step-icon">
+      </div>
+      <span class="step-label">Pre-Assessment</span>
+    </div>
+
+    <div class="stepper-step pending">
+      <div class="step-circle">
+        <img src="assets/steps/Event - Calendar.svg" alt="" class="step-icon">
+      </div>
+      <span class="step-label">Scheduled<br>for Admission</span>
+    </div>
+
+    <div class="stepper-step pending">
+      <div class="step-circle">
+        <img src="assets/steps/Check Circle.svg" alt="" class="step-icon">
+      </div>
+      <span class="step-label">Admitted</span>
+    </div>
+  </div>
+</div>

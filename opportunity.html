@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kipu CRM - Opportunity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components/mini-header.css">
+  <link rel="stylesheet" href="components/lifecycle-card.css">
+  <link rel="stylesheet" href="components/progress-stepper.css">
+  <link rel="stylesheet" href="opportunity.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="menu-icon">
+          <img src="assets/Apps.svg" alt="Menu">
+        </button>
+        <div class="logo">
+          <span class="logo-text">Kipu</span>
+          <span class="logo-crm">CRM</span>
+        </div>
+        <nav class="header-nav">
+          <div class="nav-item active">
+            <span>CRM</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+          <div class="nav-item">
+            <span>Analytics</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+          <div class="nav-item">
+            <span>Admin</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+        </nav>
+      </div>
+      <div class="header-center">
+        <div class="search-bar">
+          <button class="search-selector">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#fff"/>
+            </svg>
+          </button>
+          <input type="text" placeholder="Type two or more characters to search" class="search-input">
+          <button class="search-button">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M12.5 11H11.71L11.43 10.73C12.41 9.59 13 8.11 13 6.5C13 2.91 10.09 0 6.5 0C2.91 0 0 2.91 0 6.5C0 10.09 2.91 13 6.5 13C8.11 13 9.59 12.41 10.73 11.43L11 11.71V12.5L16 17.49L17.49 16L12.5 11ZM6.5 11C4.01 11 2 8.99 2 6.5C2 4.01 4.01 2 6.5 2C8.99 2 11 4.01 11 6.5C11 8.99 8.99 11 6.5 11Z" fill="#666"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="header-icon-btn">
+          <img src="assets/People.svg" alt="People">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/Local Offer.svg" alt="Tags">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/header-calendar_month_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Calendar">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/header-flash_on_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Flash">
+        </button>
+        <div class="header-badge">
+          <img src="assets/Show Chart.svg" alt="Stats">
+          <span class="badge-number">116</span>
+        </div>
+        <button class="header-icon-btn notification">
+          <img src="assets/Chat.svg" alt="Messages">
+          <span class="notification-badge">1</span>
+        </button>
+        <button class="header-icon-btn notification">
+          <img src="assets/header-inbox_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2.svg" alt="Inbox">
+          <span class="notification-badge orange">24</span>
+        </button>
+        <div class="user-avatar">EF</div>
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <div class="nav-section expanded">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/card-account-details.svg" alt="Intake">
+              </div>
+              <span class="nav-section-title">Intake & Admissions</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon rotated">
+            </div>
+            <div class="nav-section-items">
+              <a href="index.html" class="nav-item">Queues</a>
+              <a href="pipeline.html" class="nav-item">Pipeline</a>
+              <a href="#" class="nav-item">Verification of Benefits</a>
+              <a href="#" class="nav-item">Admission Planning</a>
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/People.svg" alt="People">
+              </div>
+              <span class="nav-section-title">People</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/Ads Click.svg" alt="Marketing">
+              </div>
+              <span class="nav-section-title">Marketing</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/admin_panel_settings_24dp_5F6368 1.svg" alt="Admin">
+              </div>
+              <span class="nav-section-title">Admin</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/Analytics.svg" alt="Analytics">
+              </div>
+              <span class="nav-section-title">Analytic & reporting</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+          <button class="collapse-btn">
+            <img src="assets/Arrow Back.svg" alt="Collapse">
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content opportunity-page">
+        <!-- Mini Header (Reusable Component) -->
+        <div class="mini-header">
+          <!-- Patient Card -->
+          <div class="mini-header-patient-card">
+            <div class="patient-photo">
+              <img src="assets/Person.svg" alt="Patient Photo" id="miniHeaderPhoto">
+            </div>
+            <div class="patient-info">
+              <div class="patient-name-row">
+                <span class="patient-name" id="patientName">Rominna "Romy" Brunicelli</span>
+                <img src="assets/icons/female_24dp_5F6368 2.svg" alt="" class="gender-icon" width="18" height="18">
+              </div>
+              
+              <div class="patient-alert-badge alert-death" id="miniHeaderAlert">
+                <img src="assets/icons/Deceased.svg" alt="" width="18" height="18">
+                <span><strong>Death:</strong> <span id="miniHeaderDeathDate">05/12/2026</span></span>
+              </div>
+              
+              <div class="patient-dates">
+                <div class="date-item">
+                  <span class="date-label">DOB:</span>
+                  <span class="date-value" id="miniHeaderDOB">04/22/1985</span>
+                </div>
+                <div class="date-item">
+                  <span class="date-label">ADM:</span>
+                  <span class="date-value" id="miniHeaderADM">04/22/1985</span>
+                </div>
+              </div>
+              
+              <div class="patient-dates">
+                <div class="date-item">
+                  <span class="date-label">Discharge:</span>
+                  <span class="date-value" id="miniHeaderDischarge">04/22/1985</span>
+                </div>
+              </div>
+              
+              <div class="patient-dates">
+                <div class="date-item">
+                  <span class="date-label">ID:</span>
+                  <span class="date-value" id="miniHeaderID">ID3242342356</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Content -->
+          <div class="mini-header-content">
+            <!-- Top Row -->
+            <div class="mini-header-top">
+              <div class="mini-header-top-left">
+                <button class="mr-dropdown" id="miniHeaderMRDropdown">
+                  <span class="mr-number" id="miniHeaderMR">#12344325</span>
+                  <span class="mr-source" id="miniHeaderSource">New Inquiry from Form Queue</span>
+                  <svg class="dropdown-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#666"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="mini-header-top-right">
+                <span class="status-badge status-in-progress" id="miniHeaderStatus">In-Progress</span>
+                <div class="header-icon-group">
+                  <button class="header-icon-btn-mini" title="More options">
+                    <img src="assets/icons/More Horiz.svg" alt="More" width="20" height="20">
+                  </button>
+                  <button class="header-icon-btn-mini" title="Send SMS">
+                    <img src="assets/icons/Sms.svg" alt="SMS" width="20" height="20">
+                  </button>
+                </div>
+                <button class="btn-secondary btn-emr" id="miniHeaderEMRBtn">
+                  <img src="assets/icons/Share All.svg" alt="" width="16" height="16">
+                  <span>EMR</span>
+                </button>
+                <button class="btn-primary btn-opportunity" id="miniHeaderOpportunityBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="white"/>
+                  </svg>
+                  <span>OPPORTUNITY</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Data Points Row -->
+            <div class="mini-header-data-points">
+              <!-- Left Column: Contact Info -->
+              <div class="data-points-column data-points-contact">
+                <div class="data-point data-point-with-icon">
+                  <img src="assets/icons/Phone iPhone.svg" alt="" class="data-point-icon" width="18" height="18">
+                  <div class="data-point-content">
+                    <span class="data-label">Primary Phone</span>
+                    <div class="data-value-row">
+                      <span class="data-value" id="miniHeaderPhone">(954) 555-0000</span>
+                      <span class="phone-badge" id="miniHeaderPhoneBadge">+2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="data-point data-point-with-icon">
+                  <img src="assets/icons/Email.svg" alt="" class="data-point-icon" width="18" height="18">
+                  <div class="data-point-content">
+                    <span class="data-label">Email Address</span>
+                    <span class="data-value" id="miniHeaderEmail">myname-and-lastname@mydomain.com</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Divider -->
+              <div class="data-points-divider"></div>
+
+              <!-- Right Column: Other Data Points -->
+              <div class="data-points-column data-points-details">
+                <div class="data-point">
+                  <span class="data-label">Payor</span>
+                  <span class="data-value" id="miniHeaderPayor">BCBS of GA</span>
+                </div>
+                <div class="data-point">
+                  <span class="data-label">Member ID</span>
+                  <span class="data-value" id="miniHeaderMemberID">BCBS-GA-4401</span>
+                </div>
+                <div class="data-point">
+                  <span class="data-label">Proposed Facility</span>
+                  <span class="data-value" id="miniHeaderFacility">West Palm Beach Center</span>
+                </div>
+                <div class="data-point">
+                  <span class="data-label">Room and Bed</span>
+                  <span class="data-value" id="miniHeaderRoom">R107 - B4</span>
+                </div>
+                <div class="data-point">
+                  <span class="data-label">Care Coordinator</span>
+                  <span class="data-value" id="miniHeaderCoordinator">Dr Marina Catanzaro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+          <!-- Main Content -->
+          <div class="main-column">
+            <!-- Treatment Opportunity -->
+            <section class="card collapsible-card" id="treatmentOpportunityCard">
+              <div class="card-header" onclick="toggleCard('treatmentOpportunityCard', event)">
+                <h2>Treatment Opportunity</h2>
+                <div class="card-actions">
+                  <span class="count-badge">1 of 1</span>
+                  <button class="btn-outlined">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="#1565C0"/>
+                    </svg>
+                    <span>OPPORTUNITY</span>
+                  </button>
+                  <button class="collapse-toggle-btn">
+                    <img src="assets/icons/Keyboard Arrow Down.svg" alt="Toggle" class="chevron-icon">
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <!-- Treatment Opportunity Tabs -->
+                <div class="treatment-tabs">
+                  <button class="treatment-tab active" data-treatment-tab="progress">Opportunity Progress</button>
+                  <button class="treatment-tab" data-treatment-tab="timeline">Activity Timeline</button>
+                  <button class="treatment-tab" data-treatment-tab="ai-summary">
+                    <img src="assets/icons/Auto Awesome.svg" alt="" class="tab-icon">
+                    AI Summary
+                  </button>
+                </div>
+
+                <!-- Opportunity Progress Tab Content -->
+                <div class="treatment-tab-content active" id="treatment-progress">
+                  <div class="opportunity-progress">
+                    <div class="progress-header">
+                      <span class="progress-title">Opportunity Progress</span>
+                      <span class="progress-subtitle">Current stage in the admission process</span>
+                    </div>
+
+                    <!-- Progress Stepper Component -->
+                    <div class="progress-stepper-container">
+                      <!-- Connector Lines -->
+                      <div class="stepper-connectors">
+                        <div class="stepper-connector completed"></div>
+                        <div class="stepper-connector current"></div>
+                        <div class="stepper-connector pending"></div>
+                        <div class="stepper-connector pending"></div>
+                        <div class="stepper-connector pending"></div>
+                      </div>
+
+                      <!-- Steps -->
+                      <div class="progress-stepper">
+                        <div class="stepper-step completed">
+                          <div class="step-circle">
+                            <img src="assets/steps/Add to Queue.svg" alt="" class="step-icon">
+                          </div>
+                          <span class="step-label">New Inquiry</span>
+                        </div>
+
+                        <div class="stepper-step completed">
+                          <div class="step-circle">
+                            <img src="assets/steps/Search.svg" alt="" class="step-icon">
+                          </div>
+                          <span class="step-label">Gathering<br>Information</span>
+                        </div>
+
+                        <div class="stepper-step current">
+                          <div class="step-circle">
+                            <img src="assets/steps/Verified Outlined.svg" alt="" class="step-icon">
+                          </div>
+                          <span class="step-label">Insurance Verification</span>
+                        </div>
+
+                        <div class="stepper-step pending">
+                          <div class="step-circle">
+                            <img src="assets/steps/Content Paste.svg" alt="" class="step-icon">
+                          </div>
+                          <span class="step-label">Pre-Assessment</span>
+                        </div>
+
+                        <div class="stepper-step pending">
+                          <div class="step-circle">
+                            <img src="assets/steps/Event - Calendar.svg" alt="" class="step-icon">
+                          </div>
+                          <span class="step-label">Scheduled<br>for Admission</span>
+                        </div>
+
+                        <div class="stepper-step pending">
+                          <div class="step-circle">
+                            <img src="assets/steps/Check Circle.svg" alt="" class="step-icon">
+                          </div>
+                          <span class="step-label">Admitted</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Activity Timeline Tab Content -->
+                <div class="treatment-tab-content" id="treatment-timeline">
+                  <div class="timeline-filters">
+                    <button class="filter-chip active" data-filter="all">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 13H5V11H3V13ZM3 17H5V15H3V17ZM3 9H5V7H3V9ZM7 13H21V11H7V13ZM7 17H21V15H7V17ZM7 7V9H21V7H7Z" fill="currentColor"/>
+                      </svg>
+                      All
+                    </button>
+                    <button class="filter-chip" data-filter="calls">Calls</button>
+                    <button class="filter-chip" data-filter="comm-logs">Comm Logs</button>
+                    <button class="filter-chip" data-filter="notes">Notes</button>
+                    <button class="filter-chip" data-filter="forms">Forms</button>
+                    <button class="filter-chip" data-filter="assessments">Assessments</button>
+                    <button class="filter-chip" data-filter="insurance">Insurance</button>
+                  </div>
+
+                  <div class="timeline-events" id="timelineEvents">
+                    <div class="lifecycle-card" data-type="calls">
+                      <div class="lifecycle-card-header">
+                        <img src="assets/icons/Spatial Tracking.svg" alt="" class="lifecycle-card-icon">
+                        <span class="lifecycle-card-title">First Contact</span>
+                      </div>
+                      <div class="lifecycle-card-dates">
+                        <span class="lifecycle-card-date-primary">02/25/2026 - 12:23 AM</span>
+                        <span class="lifecycle-card-date-secondary">02/06/2026 - 09:34 AM</span>
+                      </div>
+                    </div>
+
+                    <img src="assets/icons/Arrow Forward iOS.svg" alt="" class="timeline-arrow" data-after="calls">
+
+                    <div class="lifecycle-card" data-type="comm-logs">
+                      <div class="lifecycle-card-header">
+                        <img src="assets/icons/All Inbox Outlined.svg" alt="" class="lifecycle-card-icon">
+                        <span class="lifecycle-card-title">Comm Log</span>
+                      </div>
+                      <div class="lifecycle-card-dates">
+                        <span class="lifecycle-card-date-primary">02/25/2026 - 12:23 AM</span>
+                        <span class="lifecycle-card-date-secondary">02/06/2026 - 09:34 AM</span>
+                      </div>
+                    </div>
+
+                    <img src="assets/icons/Arrow Forward iOS.svg" alt="" class="timeline-arrow" data-after="comm-logs">
+
+                    <div class="lifecycle-card" data-type="assessments">
+                      <div class="lifecycle-card-header">
+                        <img src="assets/icons/Rule.svg" alt="" class="lifecycle-card-icon">
+                        <span class="lifecycle-card-title">Assessment</span>
+                      </div>
+                      <div class="lifecycle-card-dates">
+                        <span class="lifecycle-card-date-primary">02/25/2026 - 12:23 AM</span>
+                        <span class="lifecycle-card-date-secondary">02/06/2026 - 09:34 AM</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- AI Summary Tab Content -->
+                <div class="treatment-tab-content" id="treatment-ai-summary">
+                  <div class="empty-state-large">
+                    <img src="assets/icons/Auto Awesome.svg" alt="AI Summary" class="empty-state-icon">
+                    <p class="empty-state-text">AI Summary will be displayed here</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Form Tabs -->
+            <section class="card form-section">
+              <div class="form-tabs">
+                <button class="form-tab active" data-tab="opportunity">Opportunity Details</button>
+                <button class="form-tab" data-tab="employment">Employment & Financials</button>
+                <button class="form-tab" data-tab="decision">Decision Details</button>
+              </div>
+
+              <!-- Opportunity Details Tab Content -->
+              <div class="form-tab-content active" id="tab-opportunity">
+                <div class="form-content">
+                <!-- Row 1: Assigned Clinician, Care Coordinator, Currency Country, Date of Contact -->
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="field-label">Assigned Clinician <span class="required">*</span></label>
+                    <select class="field-select">
+                      <option>Select Clinician...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Care Coordinator <span class="required">*</span></label>
+                    <select class="field-select">
+                      <option>Select Coordinator</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Currency Country <span class="required">*</span></label>
+                    <select class="field-select">
+                      <option>Select Country...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Date of Contact <span class="required">*</span></label>
+                    <div class="field-input-with-icon">
+                      <input type="text" class="field-input" placeholder="mm/dd/yyyy">
+                      <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V8H19V19Z" fill="#999"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2: Initial Assessment, Select Status, Priority, Progress -->
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="field-label">Initial Assessment <span class="required">*</span></label>
+                    <div class="field-input-with-icon">
+                      <input type="text" class="field-input" placeholder="mm/dd/yyyy">
+                      <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V8H19V19Z" fill="#999"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Select Status</label>
+                    <select class="field-select">
+                      <option>Gathering Information</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Priority</label>
+                    <select class="field-select">
+                      <option>Select Priority</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Progress</label>
+                    <select class="field-select">
+                      <option>Select Progress</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Row 3: Interests In, Interests Treatments -->
+                <div class="form-row">
+                  <div class="form-field form-field-half">
+                    <label class="field-label">Interests In</label>
+                    <div class="field-textarea"></div>
+                  </div>
+                  <div class="form-field form-field-half">
+                    <label class="field-label">Interests Treatments</label>
+                    <div class="field-textarea field-with-chips">
+                      <div class="chip-outlined">
+                        <span>Detox</span>
+                        <svg class="chip-close" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                          <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#999"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 4: Seeking Treatment For (full width) -->
+                <div class="form-row">
+                  <div class="form-field form-field-full">
+                    <label class="field-label">Seeking Treatment For <span class="required">*</span></label>
+                    <input type="text" class="field-input" placeholder="Interest Treatments">
+                  </div>
+                </div>
+
+                <!-- Row 5: Sobriety Date, Proposed Facility, Proposed Location -->
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="field-label">Sobriety Date</label>
+                    <div class="field-input-with-icon">
+                      <input type="text" class="field-input" placeholder="mm/dd/yyyy">
+                      <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V8H19V19Z" fill="#999"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Proposed Facility</label>
+                    <select class="field-select">
+                      <option>Select...</option>
+                    </select>
+                  </div>
+                  <div class="form-field form-field-wide">
+                    <label class="field-label">Proposed Location</label>
+                    <select class="field-select">
+                      <option>Select...</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Row 6: Projected Admission Date, Projected Stay (Days), Opportunity Value -->
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="field-label">Projected Admission Date</label>
+                    <input type="text" class="field-input" placeholder="mm/dd/yyyy">
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Projected Stay (Days)</label>
+                    <input type="text" class="field-input" value="60 days">
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label">Opportunity Value</label>
+                    <input type="text" class="field-input" placeholder="$ 0.00">
+                  </div>
+                </div>
+
+                <!-- Row 7: Opportunity Tags (full width with chips) -->
+                <div class="form-row">
+                  <div class="form-field form-field-full">
+                    <label class="field-label">Opportunity Tags</label>
+                    <div class="field-textarea field-with-chips">
+                      <div class="chip-outlined">
+                        <span>Detox</span>
+                        <svg class="chip-close" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                          <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#999"/>
+                        </svg>
+                      </div>
+                      <div class="chip-outlined">
+                        <span>Detox</span>
+                        <svg class="chip-close" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                          <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#999"/>
+                        </svg>
+                      </div>
+                      <input type="text" class="chip-input" placeholder="Type Tag...">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Notes Section -->
+                <div class="notes-section">
+                  <div class="notes-input-row">
+                    <div class="form-field form-field-notes">
+                      <label class="field-label">Opportunity Notes <span class="required">*</span></label>
+                      <input type="text" class="field-input" placeholder="Enter Note...">
+                    </div>
+                    <button class="btn-outlined btn-add-note">ADD NOTE</button>
+                  </div>
+                  
+                  <div class="notes-list">
+                    <div class="note-item">
+                      <div class="note-header">
+                        <span class="note-author">John Smith</span>
+                        <div class="note-meta">
+                          <span class="note-date">09/27/2023</span>
+                          <svg class="note-edit-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25ZM20.71 7.04C21.1 6.65 21.1 6.02 20.71 5.63L18.37 3.29C17.98 2.9 17.35 2.9 16.96 3.29L15.13 5.12L18.88 8.87L20.71 7.04Z" fill="#666"/>
+                          </svg>
+                        </div>
+                      </div>
+                      <p class="note-content">Patient expressed interest in Intensive Outpatient Program (IOP) following recent relapse. Currently detoxed (7 days sober). Motivated but concerned about balancing treatment with work schedule.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                  <button class="btn-text">CANCEL</button>
+                  <button class="btn-filled">SAVE</button>
+                </div>
+                </div>
+              </div>
+
+              <!-- Employment & Financials Tab Content -->
+              <div class="form-tab-content" id="tab-employment">
+                <div class="empty-state empty-state-large">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                    <path d="M20 6H16V4C16 2.89 15.11 2 14 2H10C8.89 2 8 2.89 8 4V6H4C2.89 6 2 6.89 2 8V19C2 20.11 2.89 21 4 21H20C21.11 21 22 20.11 22 19V8C22 6.89 21.11 6 20 6ZM10 4H14V6H10V4ZM20 19H4V8H20V19Z" fill="#CCCCCC"/>
+                  </svg>
+                  <p class="empty-state-text">Employment & Financial information will be displayed here</p>
+                </div>
+              </div>
+
+              <!-- Decision Details Tab Content -->
+              <div class="form-tab-content" id="tab-decision">
+                <div class="empty-state empty-state-large">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 3H14.82C14.4 1.84 13.3 1 12 1C10.7 1 9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 3C12.55 3 13 3.45 13 4C13 4.55 12.55 5 12 5C11.45 5 11 4.55 11 4C11 3.45 11.45 3 12 3ZM14 17H7V15H14V17ZM17 13H7V11H17V13ZM17 9H7V7H17V9Z" fill="#CCCCCC"/>
+                  </svg>
+                  <p class="empty-state-text">Decision details will be displayed here</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Sidebar -->
+          <aside class="right-sidebar">
+            <!-- Quick Actions -->
+            <div class="sidebar-card">
+              <div class="sidebar-header">
+                <img src="assets/icons/Flash On.svg" alt="Quick Actions" width="20" height="20">
+                <span>Quick Actions</span>
+              </div>
+              <div class="quick-actions">
+                <button class="quick-action">Complete Assessment</button>
+                <button class="quick-action">Request VOB</button>
+                <button class="quick-action">Instant VOB</button>
+                <button class="quick-action">Add Insurance</button>
+                <button class="quick-action">Upload Documents</button>
+                <button class="quick-action">Send SMS</button>
+              </div>
+            </div>
+
+            <!-- Patient Communication -->
+            <div class="sidebar-card">
+              <div class="sidebar-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM6 9H18V11H6V9ZM14 14H6V12H14V14ZM18 8H6V6H18V8Z" fill="#666666"/>
+                </svg>
+                <span>Patient Communication</span>
+              </div>
+
+              <div class="comm-tabs">
+                <button class="comm-tab active" data-comm-tab="communications">Communications</button>
+                <button class="comm-tab" data-comm-tab="notes">Notes</button>
+              </div>
+
+              <!-- Communications Tab Content -->
+              <div class="comm-tab-content active" id="comm-communications">
+                <p class="comm-description">Track all communications with this patient</p>
+                <button class="btn-outlined btn-new-comm">+ NEW COMMUNICATION</button>
+
+                <div class="comm-list">
+                  <div class="comm-item">
+                    <div class="comm-avatar">
+                      <img src="assets/icons/Message.svg" alt="Message" width="16" height="16">
+                    </div>
+                    <div class="comm-content">
+                      <div class="comm-header-row">
+                        <span class="comm-name">Jennifer Martinez</span>
+                        <span class="comm-date">19/23/2023 11:12 AM</span>
+                      </div>
+                      <div class="comm-message">Spoke with Jennifer one hour ago...</div>
+                    </div>
+                  </div>
+
+                  <div class="comm-item">
+                    <div class="comm-avatar">
+                      <img src="assets/icons/Message.svg" alt="Message" width="16" height="16">
+                    </div>
+                    <div class="comm-content">
+                      <div class="comm-header-row">
+                        <span class="comm-name">Jennifer Martinez</span>
+                        <span class="comm-date">19/23/2023 11:12 AM</span>
+                      </div>
+                      <div class="comm-message">Spoke with Jennifer one hour ago...</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notes Tab Content -->
+              <div class="comm-tab-content" id="comm-notes">
+                <div class="empty-state">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 3H14.82C14.4 1.84 13.3 1 12 1C10.7 1 9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 3C12.55 3 13 3.45 13 4C13 4.55 12.55 5 12 5C11.45 5 11 4.55 11 4C11 3.45 11.45 3 12 3ZM19 19H5V5H7V7H17V5H19V19Z" fill="#CCCCCC"/>
+                  </svg>
+                  <p class="empty-state-text">Notes will be displayed here</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity & Preferences -->
+            <div class="sidebar-card collapsed">
+              <div class="sidebar-header clickable">
+                <img src="assets/icons/insights_black_24dp 1.svg" alt="Activity & Preferences" width="20" height="20">
+                <span>Activity & Preferences</span>
+                <img src="assets/icons/Keyboard Arrow Down.svg" alt="Toggle" class="collapse-icon">
+              </div>
+            </div>
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Toggle collapsible card sections
+    function toggleCard(cardId, event) {
+      // Don't toggle if clicking on buttons other than the collapse toggle
+      if (event && event.target.closest('.btn-outlined')) {
+        return;
+      }
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.classList.toggle('collapsed');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Sidebar collapse functionality
+      const sidebar = document.querySelector('.sidebar');
+      const collapseBtn = document.querySelector('.collapse-btn');
+      const mainContent = document.querySelector('.main-content');
+
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function() {
+          sidebar.classList.toggle('collapsed');
+          if (mainContent) {
+            mainContent.classList.toggle('sidebar-collapsed');
+          }
+        });
+      }
+
+      // Treatment Opportunity tabs
+      const treatmentTabs = document.querySelectorAll('.treatment-tab');
+      const treatmentTabContents = document.querySelectorAll('.treatment-tab-content');
+      treatmentTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          const targetTab = this.getAttribute('data-treatment-tab');
+          
+          treatmentTabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          
+          treatmentTabContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.id === 'treatment-' + targetTab) {
+              content.classList.add('active');
+            }
+          });
+        });
+      });
+
+      // Form tabs
+      const formTabs = document.querySelectorAll('.form-tab');
+      const formTabContents = document.querySelectorAll('.form-tab-content');
+      formTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          const targetTab = this.getAttribute('data-tab');
+          
+          formTabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          
+          formTabContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.id === 'tab-' + targetTab) {
+              content.classList.add('active');
+            }
+          });
+        });
+      });
+
+      // Comm tabs
+      const commTabs = document.querySelectorAll('.comm-tab');
+      const commTabContents = document.querySelectorAll('.comm-tab-content');
+      commTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          const targetTab = this.getAttribute('data-comm-tab');
+          
+          commTabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          
+          commTabContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.id === 'comm-' + targetTab) {
+              content.classList.add('active');
+            }
+          });
+        });
+      });
+
+      // Filter chips for timeline (multi-select)
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const lifecycleCards = document.querySelectorAll('.lifecycle-card');
+      const timelineArrows = document.querySelectorAll('.timeline-arrow');
+      const allFilter = document.querySelector('.filter-chip[data-filter="all"]');
+      
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', function() {
+          const filterType = this.getAttribute('data-filter');
+          
+          if (filterType === 'all') {
+            // If "All" is clicked, deselect others and select only "All"
+            filterChips.forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+          } else {
+            // Toggle this filter
+            this.classList.toggle('active');
+            // Deselect "All" when selecting specific filters
+            allFilter.classList.remove('active');
+            
+            // If no filters are selected, select "All"
+            const activeFilters = document.querySelectorAll('.filter-chip.active:not([data-filter="all"])');
+            if (activeFilters.length === 0) {
+              allFilter.classList.add('active');
+            }
+          }
+          
+          // Get all active filter types
+          const activeFilterChips = document.querySelectorAll('.filter-chip.active');
+          const activeTypes = Array.from(activeFilterChips).map(c => c.getAttribute('data-filter'));
+          const showAll = activeTypes.includes('all');
+          
+          // Show/hide cards based on active filters
+          let visibleCards = [];
+          lifecycleCards.forEach(card => {
+            const cardType = card.getAttribute('data-type');
+            if (showAll || activeTypes.includes(cardType)) {
+              card.style.display = 'flex';
+              visibleCards.push(card);
+            } else {
+              card.style.display = 'none';
+            }
+          });
+          
+          // Show/hide arrows based on adjacent visible cards
+          timelineArrows.forEach(arrow => {
+            const afterType = arrow.getAttribute('data-after');
+            const cardBefore = document.querySelector(`.lifecycle-card[data-type="${afterType}"]`);
+            const nextCard = arrow.nextElementSibling;
+            
+            if (cardBefore && nextCard && 
+                cardBefore.style.display !== 'none' && 
+                nextCard.style.display !== 'none') {
+              arrow.style.display = 'block';
+            } else {
+              arrow.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Get patient data from URL params (for reusable mini header)
+      const urlParams = new URLSearchParams(window.location.search);
+      const patientName = urlParams.get('name');
+      if (patientName) {
+        const nameEl = document.getElementById('patientName');
+        if (nameEl) nameEl.textContent = patientName;
+      }
+      
+      // Sidebar toggle
+      document.querySelectorAll('.nav-section-header').forEach(header => {
+        header.addEventListener('click', function() {
+          this.parentElement.classList.toggle('expanded');
+          const icon = this.querySelector('.nav-expand-icon');
+          if (icon) icon.classList.toggle('rotated');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

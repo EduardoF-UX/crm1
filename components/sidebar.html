@@ -1,0 +1,97 @@
+<!-- Sidebar Navigation Component -->
+<!-- Include this component for the left navigation sidebar -->
+<!-- 
+  To mark the active nav item, add the 'active' class to the nav-item link
+  To expand a section by default, add the 'expanded' class to nav-section and 'rotated' class to nav-expand-icon
+-->
+
+<aside class="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-section expanded">
+      <div class="nav-section-header">
+        <div class="nav-section-icon">
+          <img src="assets/card-account-details.svg" alt="Intake">
+        </div>
+        <span class="nav-section-title">Intake & Admissions</span>
+        <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon rotated">
+      </div>
+      <div class="nav-section-items">
+        <a href="index.html" class="nav-item">Queues</a>
+        <a href="pipeline.html" class="nav-item">Pipeline</a>
+        <a href="#" class="nav-item">Verification of Benefits</a>
+        <a href="#" class="nav-item">Admission Planning</a>
+      </div>
+    </div>
+    
+    <div class="nav-section">
+      <div class="nav-section-header">
+        <div class="nav-section-icon">
+          <img src="assets/People.svg" alt="People">
+        </div>
+        <span class="nav-section-title">People</span>
+        <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+      </div>
+    </div>
+    
+    <div class="nav-section">
+      <div class="nav-section-header">
+        <div class="nav-section-icon">
+          <img src="assets/Ads Click.svg" alt="Marketing">
+        </div>
+        <span class="nav-section-title">Marketing</span>
+        <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+      </div>
+    </div>
+    
+    <div class="nav-section">
+      <div class="nav-section-header">
+        <div class="nav-section-icon">
+          <img src="assets/admin_panel_settings_24dp_5F6368 1.svg" alt="Admin">
+        </div>
+        <span class="nav-section-title">Admin</span>
+        <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+      </div>
+    </div>
+    
+    <div class="nav-section">
+      <div class="nav-section-header">
+        <div class="nav-section-icon">
+          <img src="assets/Analytics.svg" alt="Analytics">
+        </div>
+        <span class="nav-section-title">Analytic & reporting</span>
+        <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+      </div>
+    </div>
+  </nav>
+  
+  <div class="sidebar-footer">
+    <button class="collapse-btn">
+      <img src="assets/Arrow Back.svg" alt="Collapse">
+    </button>
+  </div>
+</aside>
+
+<!-- Sidebar Toggle Script -->
+<script>
+  document.querySelectorAll('.nav-section-header').forEach(header => {
+    header.addEventListener('click', function() {
+      this.parentElement.classList.toggle('expanded');
+      const icon = this.querySelector('.nav-expand-icon');
+      if (icon) icon.classList.toggle('rotated');
+    });
+  });
+
+  // Sidebar collapse functionality
+  const sidebar = document.querySelector('.sidebar');
+  const collapseBtn = document.querySelector('.collapse-btn');
+  const mainContent = document.querySelector('.main-content');
+
+  if (collapseBtn && sidebar) {
+    collapseBtn.addEventListener('click', function() {
+      sidebar.classList.toggle('collapsed');
+      if (mainContent) {
+        mainContent.classList.toggle('sidebar-collapsed');
+      }
+    });
+  }
+</script>

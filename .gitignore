@@ -1,0 +1,12 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Embedded repositories
+crm-101/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

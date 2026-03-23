@@ -1,0 +1,136 @@
+<!-- Mini Header Component -->
+<!-- Include this component in pages that need the patient mini header -->
+<!-- Usage: Copy this entire section and paste it after the sidebar in your page -->
+
+<div class="mini-header">
+  <!-- Patient Card -->
+  <div class="mini-header-patient-card">
+    <div class="patient-photo">
+      <img src="assets/Person.svg" alt="Patient Photo" id="miniHeaderPhoto">
+    </div>
+    <div class="patient-info">
+      <div class="patient-name-row">
+        <span class="patient-name" id="miniHeaderPatientName">Rominna "Romy" Brunicelli</span>
+        <img src="assets/icons/female_24dp_5F6368 2.svg" alt="" class="gender-icon" width="18" height="18">
+      </div>
+      
+      <div class="patient-alert-badge alert-death" id="miniHeaderAlert">
+        <img src="assets/icons/Deceased.svg" alt="" width="18" height="18">
+        <span><strong>Death:</strong> <span id="miniHeaderDeathDate">05/12/2026</span></span>
+      </div>
+      
+      <div class="patient-dates">
+        <div class="date-item">
+          <span class="date-label">DOB:</span>
+          <span class="date-value" id="miniHeaderDOB">04/22/1985</span>
+        </div>
+        <div class="date-item">
+          <span class="date-label">ADM:</span>
+          <span class="date-value" id="miniHeaderADM">04/22/1985</span>
+        </div>
+      </div>
+      
+      <div class="patient-dates">
+        <div class="date-item">
+          <span class="date-label">Discharge:</span>
+          <span class="date-value" id="miniHeaderDischarge">04/22/1985</span>
+        </div>
+      </div>
+      
+      <div class="patient-dates">
+        <div class="date-item">
+          <span class="date-label">ID:</span>
+          <span class="date-value" id="miniHeaderID">ID3242342356</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Content -->
+  <div class="mini-header-content">
+    <!-- Top Row -->
+    <div class="mini-header-top">
+      <div class="mini-header-top-left">
+        <button class="mr-dropdown" id="miniHeaderMRDropdown">
+          <span class="mr-number" id="miniHeaderMR">#12344325</span>
+          <span class="mr-source" id="miniHeaderSource">New Inquiry from Form Queue</span>
+          <svg class="dropdown-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#666"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mini-header-top-right">
+        <span class="status-badge status-in-progress" id="miniHeaderStatus">In-Progress</span>
+        <div class="header-icon-group">
+          <button class="header-icon-btn-mini" title="More options">
+            <img src="assets/icons/More Horiz.svg" alt="More" width="20" height="20">
+          </button>
+          <button class="header-icon-btn-mini" title="Send SMS">
+            <img src="assets/icons/Sms.svg" alt="SMS" width="20" height="20">
+          </button>
+        </div>
+        <button class="btn-secondary btn-emr" id="miniHeaderEMRBtn">
+          <img src="assets/icons/Share All.svg" alt="" width="16" height="16">
+          <span>EMR</span>
+        </button>
+        <button class="btn-primary btn-opportunity" id="miniHeaderOpportunityBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="white"/>
+          </svg>
+          <span>OPPORTUNITY</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Data Points Row -->
+    <div class="mini-header-data-points">
+      <!-- Left Column: Contact Info -->
+      <div class="data-points-column data-points-contact">
+        <div class="data-point data-point-with-icon">
+          <img src="assets/icons/Phone iPhone.svg" alt="" class="data-point-icon" width="18" height="18">
+          <div class="data-point-content">
+            <span class="data-label">Primary Phone</span>
+            <div class="data-value-row">
+              <span class="data-value" id="miniHeaderPhone">(954) 555-0000</span>
+              <span class="phone-badge" id="miniHeaderPhoneBadge">+2</span>
+            </div>
+          </div>
+        </div>
+        <div class="data-point data-point-with-icon">
+          <img src="assets/icons/Email.svg" alt="" class="data-point-icon" width="18" height="18">
+          <div class="data-point-content">
+            <span class="data-label">Email Address</span>
+            <span class="data-value" id="miniHeaderEmail">myname-and-lastname@mydomain.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="data-points-divider"></div>
+
+      <!-- Right Column: Other Data Points -->
+      <div class="data-points-column data-points-details">
+        <div class="data-point">
+          <span class="data-label">Payor</span>
+          <span class="data-value" id="miniHeaderPayor">BCBS of GA</span>
+        </div>
+        <div class="data-point">
+          <span class="data-label">Member ID</span>
+          <span class="data-value" id="miniHeaderMemberID">BCBS-GA-4401</span>
+        </div>
+        <div class="data-point">
+          <span class="data-label">Proposed Facility</span>
+          <span class="data-value" id="miniHeaderFacility">West Palm Beach Center</span>
+        </div>
+        <div class="data-point">
+          <span class="data-label">Room and Bed</span>
+          <span class="data-value" id="miniHeaderRoom">R107 - B4</span>
+        </div>
+        <div class="data-point">
+          <span class="data-label">Care Coordinator</span>
+          <span class="data-value" id="miniHeaderCoordinator">Dr Marina Catanzaro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

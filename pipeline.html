@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kipu CRM - Pipeline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pipeline.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="menu-icon">
+          <img src="assets/Apps.svg" alt="Menu">
+        </button>
+        <div class="logo">
+          <span class="logo-text">Kipu</span>
+          <span class="logo-crm">CRM</span>
+        </div>
+        <nav class="header-nav">
+          <div class="nav-item active">
+            <span>CRM</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+          <div class="nav-item">
+            <span>Analytics</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+          <div class="nav-item">
+            <span>Admin</span>
+            <img src="assets/Keyboard Arrow Down.svg" alt="Dropdown" class="nav-dropdown">
+          </div>
+        </nav>
+      </div>
+      <div class="header-center">
+        <div class="search-bar">
+          <button class="search-selector">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#fff"/>
+            </svg>
+          </button>
+          <input type="text" placeholder="Type two or more characters to search" class="search-input">
+          <button class="search-button">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M12.5 11H11.71L11.43 10.73C12.41 9.59 13 8.11 13 6.5C13 2.91 10.09 0 6.5 0C2.91 0 0 2.91 0 6.5C0 10.09 2.91 13 6.5 13C8.11 13 9.59 12.41 10.73 11.43L11 11.71V12.5L16 17.49L17.49 16L12.5 11ZM6.5 11C4.01 11 2 8.99 2 6.5C2 4.01 4.01 2 6.5 2C8.99 2 11 4.01 11 6.5C11 8.99 8.99 11 6.5 11Z" fill="#666"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="header-icon-btn">
+          <img src="assets/People.svg" alt="People">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/Local Offer.svg" alt="Tags">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/header-calendar_month_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Calendar">
+        </button>
+        <button class="header-icon-btn">
+          <img src="assets/header-flash_on_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3.svg" alt="Flash">
+        </button>
+        <div class="header-badge">
+          <img src="assets/Show Chart.svg" alt="Stats">
+          <span class="badge-number">116</span>
+        </div>
+        <button class="header-icon-btn notification">
+          <img src="assets/Chat.svg" alt="Messages">
+          <span class="notification-badge">1</span>
+        </button>
+        <button class="header-icon-btn notification">
+          <img src="assets/header-inbox_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2.svg" alt="Inbox">
+          <span class="notification-badge orange">24</span>
+        </button>
+        <div class="user-avatar">EF</div>
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <div class="nav-section expanded">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/card-account-details.svg" alt="Intake">
+              </div>
+              <span class="nav-section-title">Intake & Admissions</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon rotated">
+            </div>
+            <div class="nav-section-items">
+              <a href="index.html" class="nav-item">Queues</a>
+              <a href="pipeline.html" class="nav-item active">Pipeline</a>
+              <a href="#" class="nav-item">Verification of Benefits</a>
+              <a href="#" class="nav-item">Admission Planning</a>
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/People.svg" alt="People">
+              </div>
+              <span class="nav-section-title">People</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/Ads Click.svg" alt="Marketing">
+              </div>
+              <span class="nav-section-title">Marketing</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/admin_panel_settings_24dp_5F6368 1.svg" alt="Admin">
+              </div>
+              <span class="nav-section-title">Admin</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+          
+          <div class="nav-section">
+            <div class="nav-section-header">
+              <div class="nav-section-icon">
+                <img src="assets/Analytics.svg" alt="Analytics">
+              </div>
+              <span class="nav-section-title">Analytic & reporting</span>
+              <img src="assets/Keyboard Arrow Down.svg" alt="Expand" class="nav-expand-icon">
+            </div>
+          </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+          <button class="collapse-btn">
+            <img src="assets/Arrow Back.svg" alt="Collapse">
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content pipeline-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1 class="page-title">Pipeline</h1>
+            <div class="record-count">
+              <img src="assets/Show Chart.svg" alt="Chart" class="record-icon">
+              <span>48 Opportunities</span>
+            </div>
+            <div class="view-toggles">
+              <button class="view-btn">
+                <img src="assets/restart_alt_24dp_5F6368%201.svg" alt="Refresh">
+              </button>
+              <button class="view-btn">
+                <img src="assets/View Column.svg" alt="Columns">
+              </button>
+              <button class="view-btn">
+                <img src="assets/bookmark_border_24dp_5F6368%201.svg" alt="Bookmark">
+              </button>
+            </div>
+          </div>
+          <div class="page-header-right">
+            <div class="search-field">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="#999"/>
+              </svg>
+              <input type="text" placeholder="Search by name, phone or email">
+            </div>
+            <button class="filter-btn">
+              <img src="assets/Filter Alt.svg" alt="Filter">
+              <span>Filters</span>
+            </button>
+            <a href="new-patient.html" class="btn-primary">
+              <span>+ New Opportunity</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pipeline Board -->
+        <div class="pipeline-board">
+          <!-- Column: All Records -->
+          <div class="pipeline-column">
+            <div class="column-header">
+              <div class="column-title">
+                <span class="column-name">All Records</span>
+                <span class="column-count">48</span>
+              </div>
+              <button class="column-menu">
+                <img src="assets/More%20Horiz.svg" alt="Menu">
+              </button>
+            </div>
+            <div class="column-cards">
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Jennifer Martinez</span>
+                  <span class="card-badge badge-qualified">Qualified</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(786) 555-0000</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">03/15/1985</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">jennifer.m@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">West Palm Beach Center</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Michael Thompson</span>
+                  <span class="card-badge badge-pending">Pending</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(305) 555-1234</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">07/22/1990</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">m.thompson@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Miami Recovery</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Sarah Johnson</span>
+                  <span class="card-badge badge-new">New</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(954) 555-5678</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">11/08/1988</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">sarah.j@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Fort Lauderdale Center</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">David Wilson</span>
+                  <span class="card-badge badge-hot">Hot Lead</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(561) 555-9012</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">05/30/1982</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">d.wilson@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Boca Raton Treatment</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="add-card-btn">+ Add Record</button>
+          </div>
+
+          <!-- Column: New Records -->
+          <div class="pipeline-column">
+            <div class="column-header">
+              <div class="column-title">
+                <span class="column-name">New Records</span>
+                <span class="column-count">12</span>
+              </div>
+              <button class="column-menu">
+                <img src="assets/More%20Horiz.svg" alt="Menu">
+              </button>
+            </div>
+            <div class="column-cards">
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Emily Chen</span>
+                  <span class="card-badge badge-new">New</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(407) 555-3456</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">09/12/1995</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">emily.chen@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Orlando Wellness</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Robert Garcia</span>
+                  <span class="card-badge badge-new">New</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(813) 555-7890</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">02/28/1978</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">r.garcia@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Tampa Bay Recovery</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Lisa Anderson</span>
+                  <span class="card-badge badge-new">New</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(727) 555-2345</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">06/14/1992</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">l.anderson@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">St. Petersburg Center</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="add-card-btn">+ Add Record</button>
+          </div>
+
+          <!-- Column: Gathering Information -->
+          <div class="pipeline-column">
+            <div class="column-header">
+              <div class="column-title">
+                <span class="column-name">Gathering Information</span>
+                <span class="column-count">18</span>
+              </div>
+              <button class="column-menu">
+                <img src="assets/More%20Horiz.svg" alt="Menu">
+              </button>
+            </div>
+            <div class="column-cards">
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">James Brown</span>
+                  <span class="card-badge badge-pending">In Progress</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(904) 555-6789</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">12/05/1980</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">james.b@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Jacksonville Treatment</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Patricia Davis</span>
+                  <span class="card-badge badge-pending">In Progress</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(239) 555-1122</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">04/18/1975</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">p.davis@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Naples Recovery</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Mark Taylor</span>
+                  <span class="card-badge badge-pending">In Progress</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(352) 555-3344</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">08/25/1987</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">m.taylor@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Gainesville Center</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card">
+                <div class="card-header">
+                  <span class="card-name">Amanda White</span>
+                  <span class="card-badge badge-pending">In Progress</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(321) 555-5566</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">01/10/1993</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">a.white@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Melbourne Treatment</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="add-card-btn">+ Add Record</button>
+          </div>
+
+          <!-- Column: No Flow -->
+          <div class="pipeline-column column-inactive">
+            <div class="column-header">
+              <div class="column-title">
+                <span class="column-name">No Flow</span>
+                <span class="column-count">6</span>
+              </div>
+              <button class="column-menu">
+                <img src="assets/More%20Horiz.svg" alt="Menu">
+              </button>
+            </div>
+            <div class="column-cards">
+              <div class="pipeline-card card-inactive">
+                <div class="card-header">
+                  <span class="card-name">Chris Martinez</span>
+                  <span class="card-badge badge-inactive">Inactive</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(850) 555-7788</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">10/20/1984</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">c.martinez@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Tallahassee Center</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card card-inactive">
+                <div class="card-header">
+                  <span class="card-name">Nicole Harris</span>
+                  <span class="card-badge badge-inactive">Inactive</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(941) 555-9900</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">07/03/1991</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">n.harris@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Sarasota Recovery</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pipeline-card card-inactive">
+                <div class="card-header">
+                  <span class="card-name">Kevin Lee</span>
+                  <span class="card-badge badge-inactive">Inactive</span>
+                </div>
+                <div class="card-details">
+                  <div class="card-row">
+                    <span class="card-label">Phone</span>
+                    <span class="card-value">(772) 555-1133</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">DOB</span>
+                    <span class="card-value">03/27/1979</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Email</span>
+                    <span class="card-value">k.lee@email.com</span>
+                  </div>
+                  <div class="card-row">
+                    <span class="card-label">Facility</span>
+                    <span class="card-value">Port St. Lucie Center</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="add-card-btn">+ Add Record</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Details Drawer -->
+      <aside class="details-drawer" id="detailsDrawer">
+        <div class="drawer-header">
+          <div class="drawer-patient-info">
+            <h2 class="drawer-patient-name"><a href="#" id="drawerPatientName">Jennifer Martinez</a></h2>
+            <div class="drawer-patient-details-row">
+              <span class="drawer-patient-id">Patient ID: <span id="drawerPatientId">23241343434</span></span>
+              <span class="drawer-patient-dob">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3.01 3.9 3.01 5L3 19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V8H19V19ZM9 10H7V12H9V10ZM13 10H11V12H13V10ZM17 10H15V12H17V10ZM9 14H7V16H9V14ZM13 14H11V16H13V14ZM17 14H15V16H17V14Z" fill="#666"/>
+                </svg>
+                <span id="drawerDOB">03/15/1985</span>
+              </span>
+            </div>
+            <div class="drawer-patient-meta">
+              <span class="drawer-pronouns">She/Her</span>
+              <span class="drawer-gender">Female</span>
+            </div>
+            <span class="drawer-status-badge" id="drawerStatusBadge">Qualified</span>
+          </div>
+          <div class="drawer-header-controls">
+            <button class="drawer-close-btn" id="drawerCloseBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#666"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Contact Details -->
+        <div class="drawer-contact-details collapsed" id="pipelineContactDetails">
+          <div class="drawer-info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" fill="#666"/>
+            </svg>
+            <span id="drawerEmail">jennifer.martinez@email.com</span>
+          </div>
+          <div class="drawer-info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" fill="#666"/>
+            </svg>
+            <span id="drawerPhone">(786) 555-0000</span>
+          </div>
+          <div class="drawer-info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="#666"/>
+            </svg>
+            <span id="drawerAddress">123 Main Street, Miami, FL 33101</span>
+          </div>
+        </div>
+
+        <div class="drawer-icon-actions">
+          <button class="drawer-icon-btn" title="Person">
+            <img src="assets/Person.svg" alt="Person">
+          </button>
+          <button class="drawer-icon-btn" title="Phone">
+            <img src="assets/Phone.svg" alt="Phone">
+          </button>
+          <button class="drawer-icon-btn" title="Description">
+            <img src="assets/description_FILL0_wght400_GRAD0_opsz24%201.svg" alt="Description">
+          </button>
+          <button class="drawer-icon-btn" title="Health And Safety">
+            <img src="assets/Health%20And%20Safety.svg" alt="Health And Safety">
+          </button>
+          <button class="drawer-icon-btn" title="Upload">
+            <img src="assets/Drive%20Folder%20Upload.svg" alt="Upload">
+          </button>
+          <button class="drawer-icon-btn details-toggle" id="pipelineDetailsToggle" title="Toggle contact details">
+            <img src="assets/Keyboard%20Arrow%20Down.svg" alt="Toggle" class="details-toggle-icon collapsed">
+          </button>
+        </div>
+
+        <div class="drawer-main-tabs">
+          <button class="drawer-main-tab active" data-tab="overview">Overview</button>
+          <button class="drawer-main-tab" data-tab="insurance">Insurance</button>
+          <button class="drawer-main-tab" data-tab="activity">Activity</button>
+        </div>
+
+        <!-- Overview Tab Content -->
+        <div class="drawer-tab-content active" id="overview-content">
+          <div class="drawer-ai-section" id="aiInsightSection">
+            <div class="ai-section-header">
+              <div class="ai-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M19 9L20.25 6.25L23 5L20.25 3.75L19 1L17.75 3.75L15 5L17.75 6.25L19 9ZM11.5 9.5L9 4L6.5 9.5L1 12L6.5 14.5L9 20L11.5 14.5L17 12L11.5 9.5ZM19 15L17.75 17.75L15 19L17.75 20.25L19 23L20.25 20.25L23 19L20.25 17.75L19 15Z" fill="#6C18C9"/>
+                </svg>
+                <span>AI Summary</span>
+              </div>
+              <div class="ai-section-actions">
+                <button class="icon-btn">
+                  <img src="assets/restart_alt_24dp_5F6368%201.svg" alt="Refresh">
+                </button>
+                <button class="icon-btn ai-collapse-btn" id="aiCollapseBtn">
+                  <img src="assets/Keyboard%20Arrow%20Down.svg" alt="Collapse" class="ai-collapse-icon">
+                </button>
+              </div>
+            </div>
+
+            <div class="ai-section-content" id="aiSectionContent">
+              <!-- Admission Likelihood -->
+              <div class="ai-summary-item">
+                <div class="summary-item-header">
+                  <span class="summary-label">Admission Likelihood</span>
+                  <span class="summary-status status-moderate">Moderate</span>
+                </div>
+                <div class="summary-progress">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                  </div>
+                  <span class="progress-percent">65%</span>
+                </div>
+              </div>
+
+              <!-- Recommended Actions -->
+              <div class="ai-summary-item">
+                <div class="summary-item-header">
+                  <span class="summary-label">Recommended Actions</span>
+                </div>
+                <div class="recommended-action">
+                  <span class="action-text">Add Insurance Information</span>
+                  <button class="action-add-btn">+ Add</button>
+                </div>
+                <div class="recommended-action">
+                  <span class="action-text">Complete VOB Request</span>
+                  <button class="action-add-btn">+ Add</button>
+                </div>
+              </div>
+
+              <!-- Patient Status -->
+              <div class="ai-summary-item">
+                <div class="summary-item-header">
+                  <span class="summary-label">Patient Status</span>
+                </div>
+                <p class="summary-description">Patient is actively seeking treatment options. Has shown strong interest in residential programs and is awaiting insurance verification.</p>
+              </div>
+
+              <!-- Conversation Summary -->
+              <div class="ai-summary-item">
+                <div class="summary-item-header">
+                  <span class="summary-label">Conversation Summary</span>
+                </div>
+                <p class="summary-description">Initial contact made via web form. Follow-up call completed. Patient expressed interest in holistic approaches for anxiety and depression treatment. Requested information about family involvement in the program.</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Treatment Opportunity Section (outside AI Summary) -->
+          <div class="treatment-opportunity-section">
+            <div class="treatment-header">
+              <span class="treatment-title">Treatment Opportunity</span>
+              <span class="treatment-status-badge">Gathering Information</span>
+            </div>
+            <p class="treatment-description">Strong candidate for residential treatment program. Has Blue Cross insurance which typically covers 30-day programs. Recommend presenting executive wellness track given patient's professional background.</p>
+            
+            <div class="treatment-assignments">
+              <div class="assignment-item">
+                <span class="assignment-label">Care Coordinator</span>
+                <button class="assignment-add-btn">+ Add</button>
+              </div>
+              <div class="assignment-item">
+                <span class="assignment-label">Referrals</span>
+                <button class="assignment-add-btn">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insurance Tab Content -->
+        <div class="drawer-tab-content" id="insurance-content">
+          <div class="insurance-placeholder">
+            <p>Insurance information will be displayed here.</p>
+          </div>
+        </div>
+
+        <!-- Activity Tab Content -->
+        <div class="drawer-tab-content" id="activity-content">
+          <div class="activity-placeholder">
+            <p>Activity history will be displayed here.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const drawer = document.getElementById('detailsDrawer');
+      const closeBtn = document.getElementById('drawerCloseBtn');
+      const cards = document.querySelectorAll('.pipeline-card');
+      const columns = document.querySelectorAll('.column-cards');
+
+      // Sidebar collapse functionality
+      const sidebar = document.querySelector('.sidebar');
+      const collapseBtn = document.querySelector('.collapse-btn');
+      const mainContent = document.querySelector('.main-content');
+
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function() {
+          sidebar.classList.toggle('collapsed');
+          if (mainContent) {
+            mainContent.classList.toggle('sidebar-collapsed');
+          }
+        });
+      }
+
+      // Card click to open drawer
+      cards.forEach(card => {
+        card.setAttribute('draggable', true);
+        
+        card.addEventListener('click', function(e) {
+          if (e.target.closest('.dragging')) return;
+          
+          const name = this.querySelector('.card-name')?.textContent || 'Unknown';
+          const status = this.querySelector('.card-badge')?.textContent || 'Pipeline';
+          
+          document.getElementById('drawerPatientName').textContent = name;
+          document.getElementById('drawerStatusBadge').textContent = status;
+          
+          drawer.classList.add('open');
+        });
+        
+        card.addEventListener('dragstart', function(e) {
+          e.dataTransfer.setData('text/plain', '');
+          this.classList.add('dragging');
+        });
+
+        card.addEventListener('dragend', function() {
+          this.classList.remove('dragging');
+        });
+      });
+
+      columns.forEach(column => {
+        column.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          this.classList.add('drag-over');
+        });
+
+        column.addEventListener('dragleave', function() {
+          this.classList.remove('drag-over');
+        });
+
+        column.addEventListener('drop', function(e) {
+          e.preventDefault();
+          this.classList.remove('drag-over');
+          const draggingCard = document.querySelector('.dragging');
+          if (draggingCard) {
+            this.appendChild(draggingCard);
+          }
+        });
+      });
+
+      // Close drawer
+      closeBtn.addEventListener('click', function() {
+        drawer.classList.remove('open');
+      });
+
+      // Contact details toggle
+      const pipelineDetailsToggle = document.getElementById('pipelineDetailsToggle');
+      const pipelineContactDetails = document.getElementById('pipelineContactDetails');
+      
+      if (pipelineDetailsToggle && pipelineContactDetails) {
+        const pipelineToggleIcon = pipelineDetailsToggle.querySelector('.details-toggle-icon');
+        
+        pipelineDetailsToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          pipelineContactDetails.classList.toggle('collapsed');
+          if (pipelineToggleIcon) {
+            pipelineToggleIcon.classList.toggle('collapsed');
+          }
+        });
+      }
+
+      // Patient name click - navigate to opportunity detail
+      const patientNameLink = document.getElementById('drawerPatientName');
+      patientNameLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        const name = this.textContent;
+        window.location.href = `opportunity.html?name=${encodeURIComponent(name)}`;
+      });
+
+      // Main tab switching (Overview, Insurance, Activity)
+      const mainTabs = document.querySelectorAll('.drawer-main-tab');
+      const tabContents = document.querySelectorAll('.drawer-tab-content');
+
+      mainTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          const targetTab = this.getAttribute('data-tab');
+          
+          mainTabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          
+          tabContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.id === targetTab + '-content') {
+              content.classList.add('active');
+            }
+          });
+        });
+      });
+
+      // AI Section collapse/expand
+      const aiCollapseBtn = document.getElementById('aiCollapseBtn');
+      const aiSectionContent = document.getElementById('aiSectionContent');
+      const aiCollapseIcon = aiCollapseBtn.querySelector('.ai-collapse-icon');
+
+      aiCollapseBtn.addEventListener('click', function() {
+        aiSectionContent.classList.toggle('collapsed');
+        aiCollapseIcon.classList.toggle('collapsed');
+      });
+    });
+  </script>
+</body>
+</html>

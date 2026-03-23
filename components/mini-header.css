@@ -1,0 +1,519 @@
+/* Mini Header Component Styles */
+/* Include this CSS in pages that use the mini header */
+
+.mini-header {
+  display: flex;
+  align-items: center;
+  background: var(--neutral-white);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+}
+
+/* Patient Card - Left Side */
+.mini-header-patient-card {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  height: 140px;
+  align-items: center;
+  border-right: 1px solid var(--neutral-gray-02);
+  flex-shrink: 0;
+}
+
+.mini-header-patient-card .patient-photo {
+  width: 90px;
+  height: 122px;
+  background: var(--neutral-gray-01);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mini-header-patient-card .patient-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini-header-patient-card .patient-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 261px;
+  padding: 4px 8px;
+}
+
+.mini-header-patient-card .patient-name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-header-patient-card .patient-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--neutral-black);
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-header-patient-card .gender-icon {
+  flex-shrink: 0;
+}
+
+/* Alert Badges */
+.patient-alert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.patient-alert-badge.alert-death {
+  background: var(--red-50);
+  color: var(--neutral-black);
+}
+
+.patient-alert-badge strong {
+  font-weight: 500;
+}
+
+/* Patient Dates */
+.patient-dates {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.date-item {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.date-label {
+  font-weight: 500;
+  color: var(--neutral-black);
+}
+
+.date-value {
+  font-weight: 400;
+  color: var(--neutral-black);
+}
+
+/* Header Content - Right Side */
+.mini-header-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Top Row */
+.mini-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  height: 56px;
+  border-bottom: 1px solid var(--neutral-gray-02);
+  background: var(--neutral-white);
+}
+
+.mini-header-top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mr-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mr-dropdown:hover {
+  opacity: 0.8;
+}
+
+.mr-number {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-black);
+}
+
+.mr-source {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--neutral-black);
+}
+
+.dropdown-arrow {
+  flex-shrink: 0;
+}
+
+.mini-header-top-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-icon-btn-mini {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.header-icon-btn-mini:hover {
+  background: var(--neutral-gray-02);
+}
+
+.btn-emr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--neutral-white);
+  border: 2px solid var(--blue-500);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--blue-500);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-emr:hover {
+  background: rgba(21, 101, 192, 0.04);
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 4px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-badge.status-in-progress {
+  background: var(--light-blue-500);
+  color: var(--neutral-black);
+}
+
+.status-badge.status-new {
+  background: #E3F2FD;
+  color: var(--neutral-black);
+}
+
+.status-badge.status-completed {
+  background: #E8F5E9;
+  color: var(--neutral-black);
+}
+
+.status-badge.status-pending {
+  background: #FFF9C4;
+  color: var(--neutral-black);
+}
+
+/* Opportunity Button */
+.btn-opportunity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px 10px 12px;
+  background: var(--blue-500);
+  border: none;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-white);
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  transition: background 0.2s;
+}
+
+.btn-opportunity:hover {
+  background: #1256a3;
+}
+
+/* Data Points Row */
+.mini-header-data-points {
+  display: flex;
+  align-items: stretch;
+  padding: 12px 16px;
+  background: var(--neutral-white);
+  gap: 24px;
+  overflow: hidden;
+}
+
+.data-points-column {
+  display: flex;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.data-points-contact {
+  flex-shrink: 0;
+}
+
+.data-points-details {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.data-points-divider {
+  width: 1px;
+  background: var(--neutral-gray-03);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.data-point {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.data-point.data-point-with-icon {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.data-point-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.data-point-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.data-value-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phone-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  background: var(--blue-500);
+  color: var(--neutral-white);
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 10px;
+}
+
+.data-point .data-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-black);
+  line-height: 20px;
+}
+
+.data-point .data-value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--neutral-black);
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive Breakpoints based on Figma design */
+
+/* 1200px - Hide some data points */
+@media (max-width: 1200px) {
+  .mini-header-data-points {
+    gap: 16px;
+  }
+  
+  .data-points-details {
+    gap: 16px;
+  }
+  
+  .data-points-details .data-point:nth-child(n+4) {
+    display: none;
+  }
+}
+
+/* 960px - Hide more data points */
+@media (max-width: 960px) {
+  .data-points-details .data-point:nth-child(n+3) {
+    display: none;
+  }
+}
+
+/* 800px - Hide photo, reduce patient card */
+@media (max-width: 800px) {
+  .mini-header-patient-card {
+    width: 240px;
+  }
+  
+  .mini-header-patient-card .patient-photo {
+    display: none;
+  }
+  
+  .mini-header-patient-card .patient-info {
+    width: 100%;
+  }
+  
+  /* Hide all data points row */
+  .mini-header-data-points {
+    display: none;
+  }
+  
+  .data-points-divider {
+    display: none;
+  }
+}
+
+/* 640px - Compact header (80px height) */
+@media (max-width: 640px) {
+  .mini-header {
+    height: 80px;
+  }
+  
+  .mini-header-patient-card {
+    height: 80px;
+    width: 270px;
+    padding: 8px;
+  }
+  
+  .mini-header-patient-card .patient-info {
+    padding: 0 8px;
+  }
+  
+  /* Hide dates in patient card */
+  .patient-dates {
+    display: none;
+  }
+  
+  /* Hide alert badges */
+  .patient-alert-badge {
+    display: none;
+  }
+  
+  .mini-header-top {
+    height: 80px;
+    border-bottom: none;
+  }
+  
+  /* Hide EMR button */
+  .btn-emr {
+    display: none;
+  }
+  
+  /* Hide status badge */
+  .status-badge {
+    display: none;
+  }
+}
+
+/* 520px - Further simplify */
+@media (max-width: 520px) {
+  .mini-header-patient-card {
+    width: 184px;
+  }
+  
+  .mini-header-patient-card .patient-name {
+    font-size: 14px;
+    max-width: 150px;
+  }
+  
+  .mini-header-patient-card .gender-icon {
+    display: none;
+  }
+  
+  .mini-header-top {
+    padding: 8px 12px;
+  }
+  
+  .mr-number,
+  .mr-source {
+    font-size: 12px;
+  }
+}
+
+/* 400px - Minimal patient card */
+@media (max-width: 400px) {
+  .mini-header-patient-card {
+    width: 91px;
+    padding: 8px;
+  }
+  
+  .mini-header-patient-card .patient-name {
+    font-size: 12px;
+    max-width: 75px;
+  }
+  
+  .btn-opportunity {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .btn-opportunity span {
+    display: none;
+  }
+}
+
+/* 320px - Stack vertically */
+@media (max-width: 320px) {
+  .mini-header {
+    flex-direction: column;
+    height: 112px;
+  }
+  
+  .mini-header-patient-card {
+    width: 100%;
+    height: 32px;
+    border-right: none;
+    border-bottom: 1px solid var(--neutral-gray-02);
+  }
+  
+  .mini-header-content {
+    width: 100%;
+  }
+  
+  .mini-header-top {
+    height: 80px;
+  }
+}

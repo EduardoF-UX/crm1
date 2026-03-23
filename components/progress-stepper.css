@@ -1,0 +1,151 @@
+/* Progress Stepper Component Styles */
+/* Include this CSS in pages that use the progress stepper */
+
+.progress-stepper-container {
+  position: relative;
+  padding: 16px 0;
+}
+
+/* Connector Lines */
+.stepper-connectors {
+  position: absolute;
+  top: 48px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  z-index: 0;
+}
+
+.stepper-connector {
+  flex: 1;
+  height: 8px;
+}
+
+.stepper-connector.completed {
+  background: #E8F0F9;
+}
+
+.stepper-connector.current {
+  background: linear-gradient(to right, #E8F0F9, #1565C0);
+}
+
+.stepper-connector.pending {
+  background: var(--neutral-gray-02);
+}
+
+/* Steps Container */
+.progress-stepper {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+/* Individual Step */
+.stepper-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 120px;
+  flex-shrink: 0;
+}
+
+/* Step Circle */
+.step-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stepper-step.completed .step-circle {
+  background: #E8F0F9;
+}
+
+.stepper-step.current .step-circle {
+  background: var(--blue-500);
+}
+
+.stepper-step.pending .step-circle {
+  background: var(--neutral-gray-02);
+}
+
+/* Step Icon */
+.step-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.stepper-step.completed .step-icon {
+  filter: brightness(0) saturate(100%) invert(32%) sepia(98%) saturate(1234%) hue-rotate(196deg) brightness(93%) contrast(88%);
+}
+
+.stepper-step.completed svg path {
+  fill: #1565C0;
+}
+
+.stepper-step.current svg path {
+  fill: white;
+}
+
+.stepper-step.pending svg path {
+  fill: #999999;
+}
+
+/* Step Label */
+.step-label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+}
+
+.stepper-step.completed .step-label,
+.stepper-step.current .step-label {
+  color: var(--blue-500);
+}
+
+.stepper-step.pending .step-label {
+  color: var(--neutral-gray-06);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .stepper-step {
+    width: 100px;
+  }
+  
+  .step-circle {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .stepper-connectors {
+    top: 44px;
+  }
+  
+  .step-label {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .progress-stepper-container {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  
+  .progress-stepper {
+    min-width: 800px;
+    padding: 0 16px;
+  }
+  
+  .stepper-connectors {
+    min-width: 680px;
+    left: 76px;
+  }
+}
