@@ -1,136 +1,301 @@
-<!-- Mini Header Component -->
-<!-- Include this component in pages that need the patient mini header -->
-<!-- Usage: Copy this entire section and paste it after the sidebar in your page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Header Component Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="mini-header.css?v=3">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--neutral-gray-01);
+      min-height: 100vh;
+    }
 
-<div class="mini-header">
-  <!-- Patient Card -->
-  <div class="mini-header-patient-card">
-    <div class="patient-photo">
-      <img src="assets/Person.svg" alt="Patient Photo" id="miniHeaderPhoto">
-    </div>
-    <div class="patient-info">
-      <div class="patient-name-row">
-        <span class="patient-name" id="miniHeaderPatientName">Rominna "Romy" Brunicelli</span>
-        <img src="assets/icons/female_24dp_5F6368 2.svg" alt="" class="gender-icon" width="18" height="18">
-      </div>
-      
-      <div class="patient-alert-badge alert-death" id="miniHeaderAlert">
-        <img src="assets/icons/Deceased.svg" alt="" width="18" height="18">
-        <span><strong>Death:</strong> <span id="miniHeaderDeathDate">05/12/2026</span></span>
-      </div>
-      
-      <div class="patient-dates">
-        <div class="date-item">
-          <span class="date-label">DOB:</span>
-          <span class="date-value" id="miniHeaderDOB">04/22/1985</span>
-        </div>
-        <div class="date-item">
-          <span class="date-label">ADM:</span>
-          <span class="date-value" id="miniHeaderADM">04/22/1985</span>
-        </div>
-      </div>
-      
-      <div class="patient-dates">
-        <div class="date-item">
-          <span class="date-label">Discharge:</span>
-          <span class="date-value" id="miniHeaderDischarge">04/22/1985</span>
-        </div>
-      </div>
-      
-      <div class="patient-dates">
-        <div class="date-item">
-          <span class="date-label">ID:</span>
-          <span class="date-value" id="miniHeaderID">ID3242342356</span>
-        </div>
-      </div>
-    </div>
-  </div>
+    .preview-container {
+      padding: 24px;
+    }
 
-  <!-- Header Content -->
-  <div class="mini-header-content">
-    <!-- Top Row -->
-    <div class="mini-header-top">
-      <div class="mini-header-top-left">
-        <button class="mr-dropdown" id="miniHeaderMRDropdown">
-          <span class="mr-number" id="miniHeaderMR">#12344325</span>
-          <span class="mr-source" id="miniHeaderSource">New Inquiry from Form Queue</span>
-          <svg class="dropdown-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#666"/>
-          </svg>
-        </button>
-      </div>
-      <div class="mini-header-top-right">
-        <span class="status-badge status-in-progress" id="miniHeaderStatus">In-Progress</span>
-        <div class="header-icon-group">
-          <button class="header-icon-btn-mini" title="More options">
-            <img src="assets/icons/More Horiz.svg" alt="More" width="20" height="20">
-          </button>
-          <button class="header-icon-btn-mini" title="Send SMS">
-            <img src="assets/icons/Sms.svg" alt="SMS" width="20" height="20">
-          </button>
-        </div>
-        <button class="btn-secondary btn-emr" id="miniHeaderEMRBtn">
-          <img src="assets/icons/Share All.svg" alt="" width="16" height="16">
-          <span>EMR</span>
-        </button>
-        <button class="btn-primary btn-opportunity" id="miniHeaderOpportunityBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-            <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="white"/>
-          </svg>
-          <span>OPPORTUNITY</span>
-        </button>
-      </div>
+    .preview-header {
+      margin-bottom: 24px;
+    }
+
+    .preview-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--neutral-black);
+      margin: 0 0 8px 0;
+    }
+
+    .preview-description {
+      font-size: 14px;
+      color: var(--neutral-gray-06);
+      margin: 0;
+    }
+
+    .breakpoint-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: var(--neutral-white);
+      border-radius: 8px;
+      border: 1px solid var(--neutral-gray-02);
+    }
+
+    .breakpoint-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-black);
+    }
+
+    .breakpoint-value {
+      font-size: 14px;
+      color: var(--blue-500);
+      font-weight: 500;
+      font-family: monospace;
+    }
+
+    .resize-hint {
+      font-size: 12px;
+      color: var(--neutral-gray-05);
+      margin-left: auto;
+    }
+
+    .component-wrapper {
+      border: 1px solid var(--neutral-gray-03);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--neutral-white);
+    }
+
+    .breakpoints-legend {
+      margin-top: 32px;
+      padding: 16px;
+      background: var(--neutral-white);
+      border-radius: 8px;
+      border: 1px solid var(--neutral-gray-02);
+    }
+
+    .legend-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--neutral-black);
+      margin: 0 0 12px 0;
+    }
+
+    .legend-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .legend-item {
+      font-size: 12px;
+      color: var(--neutral-gray-06);
+      padding: 8px 12px;
+      background: var(--neutral-gray-01);
+      border-radius: 4px;
+    }
+
+    .legend-item strong {
+      color: var(--neutral-black);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <div class="preview-header">
+      <h1 class="preview-title">Mini Header Component</h1>
+      <p class="preview-description">Compact header displaying patient information, status, and key data points. Used on detail pages like Opportunity.</p>
     </div>
 
-    <!-- Data Points Row -->
-    <div class="mini-header-data-points">
-      <!-- Left Column: Contact Info -->
-      <div class="data-points-column data-points-contact">
-        <div class="data-point data-point-with-icon">
-          <img src="assets/icons/Phone iPhone.svg" alt="" class="data-point-icon" width="18" height="18">
-          <div class="data-point-content">
-            <span class="data-label">Primary Phone</span>
-            <div class="data-value-row">
-              <span class="data-value" id="miniHeaderPhone">(954) 555-0000</span>
-              <span class="phone-badge" id="miniHeaderPhoneBadge">+2</span>
+    <div class="breakpoint-info">
+      <span class="breakpoint-label">Current viewport:</span>
+      <span class="breakpoint-value" id="viewportWidth">--</span>
+      <span class="resize-hint">Resize browser to test responsive breakpoints</span>
+    </div>
+
+    <div class="component-wrapper">
+      <!-- Mini Header Component -->
+      <div class="mini-header">
+        <!-- Patient Card -->
+        <div class="mini-header-patient-card">
+          <div class="patient-photo">
+            <img src="../assets/Person.svg" alt="Patient Photo">
+          </div>
+          <div class="patient-info">
+            <div class="patient-name-row">
+              <span class="patient-name">Rominna "Romy" Brunicelli</span>
+              <img src="../assets/icons/female_24dp_5F6368 2.svg" alt="" class="gender-icon" width="18" height="18">
+            </div>
+            
+            <div class="patient-alert-badge alert-death">
+              <img src="../assets/icons/Deceased.svg" alt="" width="18" height="18">
+              <span><strong>Death:</strong> 05/12/2026</span>
+            </div>
+            
+            <div class="patient-dates">
+              <div class="date-item">
+                <span class="date-label">DOB:</span>
+                <span class="date-value">04/22/1985</span>
+              </div>
+              <div class="date-item">
+                <span class="date-label">ADM:</span>
+                <span class="date-value">04/22/1985</span>
+              </div>
+            </div>
+            
+            <div class="patient-dates">
+              <div class="date-item">
+                <span class="date-label">ID:</span>
+                <span class="date-value">ID3242342356</span>
+              </div>
             </div>
           </div>
         </div>
-        <div class="data-point data-point-with-icon">
-          <img src="assets/icons/Email.svg" alt="" class="data-point-icon" width="18" height="18">
-          <div class="data-point-content">
-            <span class="data-label">Email Address</span>
-            <span class="data-value" id="miniHeaderEmail">myname-and-lastname@mydomain.com</span>
+
+        <!-- Header Content -->
+        <div class="mini-header-content">
+          <!-- Top Row -->
+          <div class="mini-header-top">
+            <div class="mini-header-top-left">
+              <button class="mr-dropdown">
+                <span class="mr-number">#12344325</span>
+                <span class="mr-source">New Inquiry from Form Queue</span>
+                <svg class="dropdown-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" fill="#666"/>
+                </svg>
+              </button>
+            </div>
+            <div class="mini-header-top-right">
+              <span class="status-badge status-in-progress">In-Progress</span>
+              <span class="status-dot status-in-progress" data-tooltip="In-Progress" tabindex="0"></span>
+              <div class="header-icon-group">
+                <button class="header-icon-btn-mini" title="More options">
+                  <img src="../assets/icons/More Horiz.svg" alt="More" width="20" height="20">
+                </button>
+                <button class="header-icon-btn-mini" title="Send SMS">
+                  <img src="../assets/icons/Sms.svg" alt="SMS" width="20" height="20">
+                </button>
+              </div>
+              <button class="btn-secondary btn-emr">
+                <img src="../assets/icons/Share All.svg" alt="" width="16" height="16">
+                <span>EMR</span>
+              </button>
+              <button class="btn-primary btn-opportunity">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="white"/>
+                </svg>
+                <span>OPPORTUNITY</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Data Points Row -->
+          <div class="mini-header-data-points">
+            <!-- Left Column: Contact Info -->
+            <div class="data-points-column data-points-contact">
+              <div class="data-point data-point-with-icon">
+                <img src="../assets/icons/Phone iPhone.svg" alt="" class="data-point-icon" width="18" height="18">
+                <div class="data-point-content">
+                  <span class="data-label">Primary Phone</span>
+                  <div class="data-value-row">
+                    <span class="data-value">(954) 555-0000</span>
+                    <span class="phone-badge">+2</span>
+                  </div>
+                </div>
+              </div>
+              <div class="data-point data-point-with-icon">
+                <img src="../assets/icons/Email.svg" alt="" class="data-point-icon" width="18" height="18">
+                <div class="data-point-content">
+                  <span class="data-label">Email Address</span>
+                  <span class="data-value">myname-and-lastname@mydomain.com</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="data-points-divider"></div>
+
+            <!-- Right Column: Other Data Points -->
+            <div class="data-points-column data-points-details">
+              <div class="data-point">
+                <span class="data-label">Payor</span>
+                <span class="data-value">BCBS of GA</span>
+              </div>
+              <div class="data-point">
+                <span class="data-label">Member ID</span>
+                <span class="data-value">BCBS-GA-4401</span>
+              </div>
+              <div class="data-point">
+                <span class="data-label">Proposed Facility</span>
+                <span class="data-value">West Palm Beach Center</span>
+              </div>
+              <div class="data-point">
+                <span class="data-label">Room and Bed</span>
+                <span class="data-value">R107 - B4</span>
+              </div>
+              <div class="data-point">
+                <span class="data-label">Care Coordinator</span>
+                <span class="data-value">Dr Marina Catanzaro</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Divider -->
-      <div class="data-points-divider"></div>
-
-      <!-- Right Column: Other Data Points -->
-      <div class="data-points-column data-points-details">
-        <div class="data-point">
-          <span class="data-label">Payor</span>
-          <span class="data-value" id="miniHeaderPayor">BCBS of GA</span>
-        </div>
-        <div class="data-point">
-          <span class="data-label">Member ID</span>
-          <span class="data-value" id="miniHeaderMemberID">BCBS-GA-4401</span>
-        </div>
-        <div class="data-point">
-          <span class="data-label">Proposed Facility</span>
-          <span class="data-value" id="miniHeaderFacility">West Palm Beach Center</span>
-        </div>
-        <div class="data-point">
-          <span class="data-label">Room and Bed</span>
-          <span class="data-value" id="miniHeaderRoom">R107 - B4</span>
-        </div>
-        <div class="data-point">
-          <span class="data-label">Care Coordinator</span>
-          <span class="data-value" id="miniHeaderCoordinator">Dr Marina Catanzaro</span>
-        </div>
-      </div>
+    <div class="breakpoints-legend">
+      <h3 class="legend-title">Responsive Breakpoints</h3>
+      <ul class="legend-list">
+        <li class="legend-item"><strong>1480px+</strong> Full layout with all elements</li>
+        <li class="legend-item"><strong>1200px</strong> Truncated MR source, data points scroll horizontally</li>
+        <li class="legend-item"><strong>1030px</strong> Status badge → 24px color dot with tooltip on hover/click</li>
+        <li class="legend-item"><strong>960px</strong> Phone/email only, MR number only</li>
+        <li class="legend-item"><strong>920px</strong> Hide patient photo</li>
+        <li class="legend-item"><strong>800px</strong> Compact data points padding</li>
+        <li class="legend-item"><strong>790px</strong> Hide SMS icon and EMR button</li>
+        <li class="legend-item"><strong>660px</strong> Hide phone/email, hide patient ID, DOB+ADM stacked, full MR text, 2-row centered layout</li>
+        <li class="legend-item"><strong>640px</strong> Compact patient card, name wraps to multiple lines, DOB/ADM only</li>
+        <li class="legend-item"><strong>520px</strong> Name only, simplified actions</li>
+        <li class="legend-item"><strong>400px</strong> Minimal patient card</li>
+        <li class="legend-item"><strong>320px</strong> Stacked 2-row layout</li>
+      </ul>
     </div>
   </div>
-</div>
+
+  <script>
+    function updateViewportWidth() {
+      document.getElementById('viewportWidth').textContent = window.innerWidth + 'px';
+    }
+    
+    updateViewportWidth();
+    window.addEventListener('resize', updateViewportWidth);
+    
+    // Click handler for status dot tooltip (touch devices)
+    document.querySelectorAll('.status-dot').forEach(dot => {
+      dot.addEventListener('click', function(e) {
+        e.stopPropagation();
+        // Toggle tooltip visibility
+        this.classList.toggle('tooltip-visible');
+      });
+    });
+    
+    // Close tooltip when clicking elsewhere
+    document.addEventListener('click', function() {
+      document.querySelectorAll('.status-dot.tooltip-visible').forEach(dot => {
+        dot.classList.remove('tooltip-visible');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -127,22 +127,32 @@
   height: 56px;
   border-bottom: 1px solid var(--neutral-gray-02);
   background: var(--neutral-white);
+  gap: 16px;
+  overflow: hidden;
+  flex-wrap: nowrap;
 }
 
 .mini-header-top-left {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
 }
 
 .mr-dropdown {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow: hidden;
 }
 
 .mr-dropdown:hover {
@@ -153,22 +163,31 @@
   font-size: 14px;
   font-weight: 500;
   color: var(--neutral-black);
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .mr-source {
   font-size: 14px;
   font-weight: 400;
   color: var(--neutral-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .dropdown-arrow {
-  flex-shrink: 0;
+  flex: 0 0 auto;
 }
 
 .mini-header-top-right {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
 }
 
 .header-icon-group {
@@ -215,11 +234,15 @@
 
 /* Status Badge */
 .status-badge {
+  display: inline-block;
   padding: 4px 20px;
   border-radius: 4px;
   font-size: 14px;
   font-weight: 500;
   text-align: center;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  line-height: 1.2;
 }
 
 .status-badge.status-in-progress {
@@ -240,6 +263,81 @@
 .status-badge.status-pending {
   background: #FFF9C4;
   color: var(--neutral-black);
+}
+
+/* Status Dot (hidden by default, shown at smaller breakpoints) */
+.status-dot {
+  display: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.status-dot.status-in-progress {
+  background: var(--light-blue-500);
+}
+
+.status-dot.status-new {
+  background: #90CAF9;
+}
+
+.status-dot.status-completed {
+  background: #81C784;
+}
+
+.status-dot.status-pending {
+  background: #FFF176;
+}
+
+/* Status Dot Tooltip */
+.status-dot::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  transform: none;
+  padding: 8px 14px;
+  background: var(--neutral-black);
+  color: var(--neutral-white);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Tooltip arrow */
+.status-dot::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 6px;
+  transform: none;
+  border: 6px solid transparent;
+  border-top-color: var(--neutral-black);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 1000;
+}
+
+/* Show tooltip on hover and focus */
+.status-dot:hover::after,
+.status-dot:hover::before,
+.status-dot:focus::after,
+.status-dot:focus::before,
+.status-dot.tooltip-visible::after,
+.status-dot.tooltip-visible::before {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Opportunity Button */
@@ -271,7 +369,16 @@
   padding: 12px 16px;
   background: var(--neutral-white);
   gap: 24px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+/* Hide scrollbar for Chrome, Safari */
+.mini-header-data-points::-webkit-scrollbar {
+  display: none;
 }
 
 .data-points-column {
@@ -287,8 +394,8 @@
 .data-points-details {
   display: flex;
   gap: 32px;
-  flex: 1;
-  overflow: hidden;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
 }
 
 .data-points-divider {
@@ -360,30 +467,124 @@
 
 /* Responsive Breakpoints based on Figma design */
 
-/* 1200px - Hide some data points */
+/* 1200px - Truncate MR dropdown, ensure status badge doesn't wrap */
 @media (max-width: 1200px) {
+  /* Top row constraints */
+  .mini-header-top {
+    overflow: hidden;
+  }
+  
+  .mini-header-top-left {
+    flex: 0 1 auto;
+    max-width: 320px;
+    overflow: hidden;
+  }
+  
+  /* MR dropdown - force single line with truncation */
+  .mr-dropdown {
+    max-width: 100%;
+  }
+  
+  .mr-source {
+    max-width: 180px;
+  }
+  
+  /* Top right - prevent wrapping */
+  .mini-header-top-right {
+    gap: 12px;
+  }
+  
+  /* Data points - horizontal scroll, reduce gap */
   .mini-header-data-points {
     gap: 16px;
   }
   
   .data-points-details {
-    gap: 16px;
+    gap: 24px;
+  }
+}
+
+/* 1100px - Further constrain MR dropdown */
+@media (max-width: 1100px) {
+  .mini-header-top-left {
+    max-width: 280px;
   }
   
-  .data-points-details .data-point:nth-child(n+4) {
-    display: none;
+  .mr-source {
+    max-width: 150px;
   }
 }
 
-/* 960px - Hide more data points */
+/* 1000px - Even more constrained */
+@media (max-width: 1000px) {
+  .mini-header-top-left {
+    max-width: 240px;
+  }
+  
+  .mr-source {
+    max-width: 120px;
+  }
+}
+
+/* 1030px - Status badge becomes status dot with tooltip */
+@media (max-width: 1030px) {
+  /* Hide status badge, show status dot */
+  .status-badge {
+    display: none;
+  }
+  
+  .status-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* 960px - Show only phone/email, MR number only */
 @media (max-width: 960px) {
-  .data-points-details .data-point:nth-child(n+3) {
+  .mini-header-patient-card {
+    width: 373px;
+  }
+  
+  /* Hide MR source text - only show number + chevron */
+  .mr-source {
     display: none;
+  }
+  
+  /* Main button fully visible */
+  .btn-opportunity {
+    flex-shrink: 0;
+  }
+  
+  .btn-opportunity span {
+    display: inline;
+  }
+  
+  /* Show data points but only contact info (phone/email) */
+  .mini-header-data-points {
+    display: flex;
+  }
+  
+  /* Hide divider and details column (Payor, Member ID, etc.) */
+  .data-points-divider {
+    display: none;
+  }
+  
+  .data-points-details {
+    display: none;
+  }
+  
+  .mini-header-top-right {
+    gap: 8px;
+  }
+  
+  .mini-header-top {
+    border-bottom: none;
   }
 }
 
-/* 800px - Hide photo, reduce patient card */
-@media (max-width: 800px) {
+/* 920px - Hide patient photo */
+@media (max-width: 920px) {
   .mini-header-patient-card {
     width: 240px;
   }
@@ -394,81 +595,231 @@
   
   .mini-header-patient-card .patient-info {
     width: 100%;
-  }
-  
-  /* Hide all data points row */
-  .mini-header-data-points {
-    display: none;
-  }
-  
-  .data-points-divider {
-    display: none;
+    padding: 8px;
   }
 }
 
-/* 640px - Compact header (80px height) */
-@media (max-width: 640px) {
-  .mini-header {
-    height: 80px;
+/* 800px - Compact data points */
+@media (max-width: 800px) {
+  .mini-header-data-points {
+    padding: 8px 16px;
   }
-  
-  .mini-header-patient-card {
-    height: 80px;
-    width: 270px;
-    padding: 8px;
-  }
-  
-  .mini-header-patient-card .patient-info {
-    padding: 0 8px;
-  }
-  
-  /* Hide dates in patient card */
-  .patient-dates {
+}
+
+/* 790px - Hide SMS icon and EMR button */
+@media (max-width: 790px) {
+  /* Hide SMS button (second icon in group) */
+  .header-icon-group .header-icon-btn-mini:nth-child(2) {
     display: none;
-  }
-  
-  /* Hide alert badges */
-  .patient-alert-badge {
-    display: none;
-  }
-  
-  .mini-header-top {
-    height: 80px;
-    border-bottom: none;
   }
   
   /* Hide EMR button */
   .btn-emr {
     display: none;
   }
-  
-  /* Hide status badge */
-  .status-badge {
+}
+
+/* 660px - 2-row layout: MR dropdown centered, then actions centered */
+@media (max-width: 660px) {
+  /* Hide data points (email/phone) */
+  .mini-header-data-points {
     display: none;
+  }
+  
+  .mini-header {
+    height: auto;
+  }
+  
+  .mini-header-patient-card {
+    height: auto;
+    width: auto;
+    min-width: 160px;
+    max-width: 200px;
+    padding: 8px;
+  }
+  
+  .mini-header-patient-card .patient-info {
+    padding: 4px 8px;
+    justify-content: center;
+  }
+  
+  .mini-header-content {
+    height: auto;
+    flex: 1;
+  }
+  
+  /* Stack the top section into 2 rows */
+  .mini-header-top {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 16px;
+    gap: 12px;
+    border-bottom: none;
+  }
+  
+  /* Row 1: MR dropdown centered - show full text */
+  .mini-header-top-left {
+    width: 100%;
+    max-width: none;
+    justify-content: center;
+    text-align: center;
+  }
+  
+  .mr-dropdown {
+    justify-content: center;
+  }
+  
+  /* Show full MR source text */
+  .mr-source {
+    display: inline;
+    max-width: none;
+    overflow: visible;
+  }
+  
+  /* Row 2: Status dot, more options, main button centered */
+  .mini-header-top-right {
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+  }
+  
+  /* Patient card: Hide ID row, show DOB and ADM on separate lines */
+  .mini-header-patient-card .patient-dates:last-child {
+    display: none;
+  }
+  
+  /* Stack DOB and ADM vertically with 8px gap */
+  .mini-header .mini-header-patient-card .patient-info .patient-dates:first-of-type {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .mini-header-patient-card .patient-dates .date-item {
+    justify-content: flex-start;
   }
 }
 
-/* 520px - Further simplify */
+/* 640px - Compact patient card shows name/DOB/ADM only */
+@media (max-width: 640px) {
+  .mini-header-patient-card {
+    height: auto;
+    width: auto;
+    min-width: 160px;
+    max-width: 200px;
+    padding: 8px;
+  }
+  
+  .mini-header-patient-card .patient-info {
+    padding: 4px 8px;
+    justify-content: center;
+  }
+  
+  /* Patient name - allow wrapping, keep gender icon inline */
+  .mini-header-patient-card .patient-name-row {
+    display: inline;
+  }
+  
+  .mini-header-patient-card .patient-name {
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    line-height: 1.4;
+    display: inline;
+  }
+  
+  .mini-header-patient-card .gender-icon {
+    display: inline;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+  
+  /* Show only name, DOB and ADM */
+  .patient-alert-badge {
+    display: none;
+  }
+  
+  /* Show first patient-dates row (DOB and ADM), hide others */
+  .patient-dates {
+    display: flex;
+  }
+  
+  .patient-dates:nth-of-type(n+2) {
+    display: none;
+  }
+  
+  .patient-dates .date-item {
+    font-size: 11px;
+  }
+  
+  .mini-header-top {
+    padding: 10px 12px;
+  }
+  
+  .mini-header-top-left {
+    flex-shrink: 0;
+  }
+  
+  .mini-header-top-right {
+    gap: 8px;
+    margin-left: auto;
+  }
+  
+  /* Main button - show full */
+  .btn-opportunity {
+    flex-shrink: 0;
+  }
+  
+  .btn-opportunity span {
+    display: inline;
+  }
+  
+  /* Smaller button padding */
+  .btn-opportunity {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+/* 520px - Only patient name, simplified right side */
 @media (max-width: 520px) {
   .mini-header-patient-card {
-    width: 184px;
+    min-width: 120px;
+    max-width: 160px;
   }
   
   .mini-header-patient-card .patient-name {
     font-size: 14px;
-    max-width: 150px;
+    max-width: 140px;
+    line-height: 1.3;
   }
   
+  /* Hide gender icon */
   .mini-header-patient-card .gender-icon {
     display: none;
   }
   
-  .mini-header-top {
-    padding: 8px 12px;
+  /* Hide all dates - only show name */
+  .patient-dates {
+    display: none;
   }
   
-  .mr-number,
-  .mr-source {
+  .patient-alert-badge {
+    display: none;
+  }
+  
+  .mini-header-top {
+    padding: 8px;
+  }
+  
+  .mr-number {
+    font-size: 13px;
+  }
+  
+  /* Keep showing: dropdown, status dot, main button, SMS, more options */
+  .btn-opportunity {
+    padding: 8px 12px;
     font-size: 12px;
   }
 }
@@ -476,44 +827,139 @@
 /* 400px - Minimal patient card */
 @media (max-width: 400px) {
   .mini-header-patient-card {
-    width: 91px;
-    padding: 8px;
+    min-width: 90px;
+    max-width: 120px;
+    padding: 8px 4px;
+  }
+  
+  .mini-header-patient-card .patient-info {
+    padding: 4px;
   }
   
   .mini-header-patient-card .patient-name {
     font-size: 12px;
-    max-width: 75px;
-  }
-  
-  .btn-opportunity {
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-  
-  .btn-opportunity span {
-    display: none;
-  }
-}
-
-/* 320px - Stack vertically */
-@media (max-width: 320px) {
-  .mini-header {
-    flex-direction: column;
-    height: 112px;
-  }
-  
-  .mini-header-patient-card {
-    width: 100%;
-    height: 32px;
-    border-right: none;
-    border-bottom: 1px solid var(--neutral-gray-02);
-  }
-  
-  .mini-header-content {
-    width: 100%;
+    max-width: 100px;
+    line-height: 1.2;
   }
   
   .mini-header-top {
-    height: 80px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  
+  .mini-header-top-right {
+    gap: 6px;
+  }
+  
+  .mr-number {
+    font-size: 12px;
+  }
+  
+  .header-icon-btn-mini {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .btn-opportunity {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  
+  .status-dot {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* 320px - Single column, 2 rows */
+@media (max-width: 320px) {
+  .mini-header {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  /* Row 1: Patient name */
+  .mini-header-patient-card {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 36px;
+    border-right: none;
+    border-bottom: 1px solid var(--neutral-gray-02);
+    padding: 8px 12px;
+  }
+  
+  .mini-header-patient-card .patient-info {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+  }
+  
+  .mini-header-patient-card .patient-name {
+    font-size: 14px;
+    max-width: none;
+    flex: 1;
+  }
+  
+  .mini-header-patient-card .patient-name-row {
+    width: 100%;
+  }
+  
+  /* Hide dates, alerts, etc. */
+  .patient-dates {
+    display: none;
+  }
+  
+  .patient-alert-badge {
+    display: none;
+  }
+  
+  .mini-header-patient-card .gender-icon {
+    display: none;
+  }
+  
+  /* Row 2: Actions */
+  .mini-header-content {
+    width: 100%;
+    height: auto;
+  }
+  
+  .mini-header-top {
+    height: auto;
+    min-height: 48px;
+    padding: 8px 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .mini-header-top-left {
+    flex-shrink: 0;
+  }
+  
+  .mini-header-top-right {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  
+  .mr-number {
+    font-size: 13px;
+  }
+  
+  .status-dot {
+    width: 16px;
+    height: 16px;
+  }
+  
+  /* Smaller button */
+  .btn-opportunity {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  
+  .header-icon-btn-mini {
+    width: 28px;
+    height: 28px;
   }
 }
